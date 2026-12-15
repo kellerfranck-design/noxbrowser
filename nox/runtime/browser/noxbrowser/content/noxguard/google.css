@@ -1,0 +1,22 @@
+/* SPDX-License-Identifier: MPL-2.0 — NoxGuard, page « protection Google » (complète noxcontrol.css) */
+.guide { max-width: 980px; }
+.guide p { margin: 8px 0; max-width: 90ch; }
+.guide code { background: var(--coal); padding: 1px 5px; }
+.guide a { color: var(--yellow); }
+.steps { margin: 6px 0; padding-inline-start: 22px; }
+.steps li { margin: 10px 0; line-height: 1.55; }
+.steps li button { margin-inline-start: 8px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.row input { font: inherit; color: var(--paper); background: var(--coal); border: 1px solid var(--ash); padding: 5px 8px; }
+.result { min-height: 1.4em; font-weight: 600; }
+.result.ok { color: #5fd38d; }
+.result.err { color: var(--red); }
+.alts li { margin: 6px 0; line-height: 1.5; }
+#state.ok { color: #5fd38d; }
+#state.warn { color: var(--yellow); }
+.lists { border-collapse: collapse; margin: 6px 0; }
+.lists th, .lists td { text-align: start; padding: 4px 14px 4px 0; border-bottom: 1px solid var(--ash); }
+.lists td.ok { color: #5fd38d; }
+.lists td.warn { color: var(--yellow); }
+.lists td.err { color: var(--red); }
+#state.err { color: var(--red); }

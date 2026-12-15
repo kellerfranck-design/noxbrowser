@@ -1,0 +1,188 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+/* NoxBrowser — thème de l'interface (noir encre, anthracite, rouge profond).
+ * Statique : aucune animation, aucune image. Les !important sont nécessaires car le
+ * thème sombre de Firefox pose ses variables en style en ligne sur :root. */
+
+:root {
+  --nox-ink: #0E0E0D;
+  --nox-coal: #171716;
+  --nox-anthracite: #2C2B28;
+  --nox-ash: #4A4843;
+  --nox-mute: #8F8B83;
+  --nox-paper: #ECE7DC;
+  --nox-red: #E0392B;
+  --nox-red-deep: #9E2318;
+
+  --toolbox-bgcolor: var(--nox-ink) !important;
+  --toolbox-bgcolor-inactive: var(--nox-ink) !important;
+  --toolbox-textcolor: var(--nox-paper) !important;
+  --toolbox-textcolor-inactive: var(--nox-mute) !important;
+  --lwt-accent-color: var(--nox-ink) !important;
+  --lwt-text-color: var(--nox-paper) !important;
+
+  --toolbar-bgcolor: var(--nox-coal) !important;
+  --toolbar-color: var(--nox-paper) !important;
+  --toolbarbutton-icon-fill: var(--nox-paper) !important;
+  --toolbarbutton-icon-fill-attention: var(--nox-red) !important;
+  --toolbarbutton-hover-background: rgba(236, 231, 220, .08) !important;
+  --toolbarbutton-active-background: rgba(224, 57, 43, .22) !important;
+
+  --toolbar-field-background-color: var(--nox-ink) !important;
+  --toolbar-field-color: var(--nox-paper) !important;
+  --toolbar-field-border-color: var(--nox-anthracite) !important;
+  --toolbar-field-focus-background-color: var(--nox-ink) !important;
+  --toolbar-field-focus-color: var(--nox-paper) !important;
+  --toolbar-field-focus-border-color: var(--nox-red) !important;
+  --urlbarView-highlight-background: var(--nox-red-deep) !important;
+  --urlbarView-highlight-color: var(--nox-paper) !important;
+
+  --tab-selected-bgcolor: var(--nox-coal) !important;
+  --tab-selected-textcolor: var(--nox-paper) !important;
+  --tab-hover-background-color: rgba(236, 231, 220, .06) !important;
+  --tab-loading-fill: var(--nox-red) !important;
+  --tab-attention-icon-color: var(--nox-red) !important;
+  --lwt-tab-line-color: var(--nox-red) !important;
+
+  --arrowpanel-background: var(--nox-coal) !important;
+  --arrowpanel-color: var(--nox-paper) !important;
+  --arrowpanel-border-color: var(--nox-anthracite) !important;
+  --panel-separator-color: var(--nox-anthracite) !important;
+
+  --sidebar-background-color: var(--nox-ink) !important;
+  --sidebar-text-color: var(--nox-paper) !important;
+  --sidebar-border-color: var(--nox-anthracite) !important;
+  --panel-sidebar-background-color: var(--nox-ink) !important;
+
+  --chrome-content-separator-color: var(--nox-anthracite) !important;
+  --focus-outline-color: var(--nox-red) !important;
+  --link-color: var(--nox-red) !important;
+  --button-primary-bgcolor: var(--nox-red) !important;
+  --button-primary-hover-bgcolor: #C73224 !important;
+  --button-primary-active-bgcolor: var(--nox-red-deep) !important;
+  --button-primary-color: var(--nox-ink) !important;
+  --color-accent-primary: var(--nox-red) !important;
+}
+
+/* Onglet actif : filet rouge incliné en haut, signature NoxLab, sans effet animé */
+.tabbrowser-tab[selected] .tab-background {
+  border-top: 2px solid var(--nox-red) !important;
+}
+.tab-label { letter-spacing: .01em; }
+
+/* Barre latérale de panneaux (Floorp) : rail noir, panneau actif marqué en rouge */
+#panel-sidebar-select-box {
+  background-color: var(--nox-ink) !important;
+  border-inline-end: 1px solid var(--nox-anthracite) !important;
+}
+#panel-sidebar-select-box [data-checked="true"],
+#panel-sidebar-select-box .panel-sidebar-panel[checked="true"] {
+  box-shadow: inset 3px 0 0 var(--nox-red) !important;
+}
+#panel-sidebar-header {
+  background-color: var(--nox-coal) !important;
+  border-bottom: 1px solid var(--nox-anthracite) !important;
+}
+#panel-sidebar-splitter {
+  background-color: var(--nox-anthracite) !important;
+}
+
+/* Menus et panneaux : coins nets, cohérents avec l'identité graphique */
+menupopup, panel {
+  --panel-border-radius: 4px !important;
+}
+menupopup menuitem[_moz-menuactive], menupopup menu[_moz-menuactive] {
+  background-color: var(--nox-red-deep) !important;
+  color: var(--nox-paper) !important;
+}
+
+/* NB-05e — Firefox 161 a renommé les jetons de son système de conception (tokens-shared.css,
+ * tokens-platform.css) : barre d'onglets, barres d'outils, infobulles, menus et boutons reprenaient les gris
+ * bleutés/violacés du thème sombre de Firefox (#1C1B22, #23222B, #2B2A33). Mêmes couleurs NoxLab, nouveaux noms ;
+ * les anciens noms ci-dessus restent pour l'environnement de développement. Les couleurs de groupes d'onglets
+ * choisies par l'utilisateur ne sont pas touchées. */
+:root {
+  background-color: var(--nox-ink) !important;
+  color: var(--nox-paper) !important;
+  --toolbox-background-color: var(--nox-ink) !important;
+  --toolbox-background-color-inactive: var(--nox-ink) !important;
+  --toolbox-background-gradient: none !important;
+  --toolbox-text-color: var(--nox-paper) !important;
+  --toolbox-text-color-inactive: var(--nox-mute) !important;
+  --toolbar-background-color: var(--nox-coal) !important;
+  --toolbar-text-color: var(--nox-paper) !important;
+  --toolbar-field-background-color: var(--nox-ink) !important;
+  --toolbar-field-background-color-focus: var(--nox-ink) !important;
+  --toolbar-field-border-color: var(--nox-anthracite) !important;
+  --toolbar-field-border-color-focus: var(--nox-red) !important;
+  --toolbar-field-text-color: var(--nox-paper) !important;
+  --toolbar-field-text-color-focus: var(--nox-paper) !important;
+  --toolbarbutton-background-color-hover: rgba(236, 231, 220, .08) !important;
+  --toolbarbutton-background-color-active: rgba(224, 57, 43, .22) !important;
+  --toolbarbutton-icon-fill-attention: var(--nox-red) !important;
+  --toolbarseparator-color: var(--nox-anthracite) !important;
+  --tab-background-color-selected: var(--nox-coal) !important;
+  --tab-background-color-hover: rgba(236, 231, 220, .06) !important;
+  --tab-text-color: var(--nox-paper) !important;
+  --tab-text-color-selected: var(--nox-paper) !important;
+  --tab-icon-fill-loading: var(--nox-red) !important;
+  --tab-attention-dot-color: var(--nox-red) !important;
+  --panel-background-color: var(--nox-coal) !important;
+  --panel-text-color: var(--nox-paper) !important;
+  --panel-border-color: var(--nox-anthracite) !important;
+  --panel-footer-background-color: var(--nox-ink) !important;
+  --panel-list-background-color: var(--nox-coal) !important;
+  --panel-list-text-color: var(--nox-paper) !important;
+  --panel-list-border-color: var(--nox-anthracite) !important;
+  --background-color-canvas: var(--nox-ink) !important;
+  --background-color-box: var(--nox-coal) !important;
+  --text-color: var(--nox-paper) !important;
+  --text-color-deemphasized: var(--nox-mute) !important;
+  --border-color: var(--nox-anthracite) !important;
+  --icon-color: var(--nox-paper) !important;
+  --button-background-color: var(--nox-anthracite) !important;
+  --button-background-color-hover: var(--nox-ash) !important;
+  --button-background-color-active: var(--nox-ash) !important;
+  --button-text-color: var(--nox-paper) !important;
+  --button-background-color-primary: var(--nox-red) !important;
+  --button-background-color-primary-hover: #C73224 !important;
+  --button-background-color-primary-active: var(--nox-red-deep) !important;
+  --button-text-color-primary: var(--nox-ink) !important;
+  --urlbarview-background-color-selected: var(--nox-red-deep) !important;
+  --urlbarview-text-color-selected: var(--nox-paper) !important;
+  --urlbarview-text-color-secondary: var(--nox-mute) !important;
+}
+tooltip {
+  background-color: var(--nox-coal) !important;
+  color: var(--nox-paper) !important;
+  border-color: var(--nox-anthracite) !important;
+}
+/* Icônes héritées en couleur (espace de travail « empreinte » bleu, avatar de profil dégradé bleu-violet) :
+ * monochromes, comme les autres icônes de la barre. Les icônes de sites (favicons) ne sont pas touchées. */
+#workspaces-toolbar-button :is(image, img),
+.workspaceButtonIcon,
+#profile-manager-button :is(image, img) {
+  filter: grayscale(1) brightness(1.35) !important;
+}
+/* Menus contextuels, zone de contenu et barre d'état (Firefox 161) */
+:root {
+  --menu-color: var(--nox-paper) !important;
+  --menu-background-color: var(--nox-coal) !important;
+  --menu-border-color: var(--nox-anthracite) !important;
+  --menu-disabled-color: var(--nox-mute) !important;
+  --menuitem-hover-background-color: var(--nox-red-deep) !important;
+  --tabpanel-background-color: var(--nox-ink) !important;
+}
+.browserContainer { background-color: var(--nox-ink) !important; }
+#statuspanel-label {
+  background-color: var(--nox-coal) !important;
+  color: var(--nox-paper) !important;
+  border-color: var(--nox-anthracite) !important;
+}
+/* popup.css (Firefox 161) redéfinit --panel-text-color: MenuText sur chaque menu : blanc système bleuté (#FBFBFE) */
+menupopup, panel {
+  --panel-text-color: var(--nox-paper) !important;
+}
+/* NB-06 (Firefox 162) : boîte de dialogue modale de fenêtre, texte hérité du blanc bleuté de Firefox */
+#window-modal-dialog { color: var(--nox-paper) !important; }

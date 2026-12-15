@@ -1,0 +1,48 @@
+{
+ "format": 1,
+ "produit": "NoxBrowser",
+ "canal": "alpha",
+ "version": "0.8.2",
+ "displayVersion": "0.8.2 Alpha",
+ "publiee": "2026-12-15T05:21:54+0100",
+ "securite": false,
+ "moteur": {
+  "type": "firefox",
+  "firefox": "162.0",
+  "buildID": "20261202184225",
+  "floorp": "interface 12.21.5"
+ },
+ "notes": "Mises à jour et contenu NoxHub en ligne : NoxUpdate et NoxHub lisent désormais le canal public de NoxBrowser sur GitHub au lieu d'un dossier de ce PC. Installation : emplacement au choix. Correctif : dossier avec accents. Page de téléchargement (Netlify) et dépôt public du code source (licence MPL-2.0) préparés.",
+ "compat": {
+  "format": 1,
+  "version": 1,
+  "date": "2026-12-10",
+  "chrome": "148.0.0.0",
+  "regles": [
+   {
+    "id": "amazon-luna",
+    "service": "Amazon Luna",
+    "hotes": [
+     "luna.amazon.com",
+     "luna.amazon.com.be",
+     "luna.amazon.co.uk",
+     "luna.amazon.de",
+     "luna.amazon.fr",
+     "luna.amazon.it",
+     "luna.amazon.es",
+     "luna.amazon.ca"
+    ],
+    "identification": "chrome",
+    "correctifs": [
+     "cancelAndHoldAtTime"
+    ],
+    "raison": "Luna n'ouvre la diffusion dans le navigateur des jeux « direct build » que pour Chrome (Windows, macOS), Edge, Safari mobile et Chrome Android (isBrowserStreamingEnabledForDirectBuildLaunch) ; les autres navigateurs sont renvoyés vers la page « Prise en main ». Avec l'identification Chrome, Luna emprunte ses chemins Chrome : AudioParam.cancelAndHoldAtTime (réglage du micro), absent de Gecko, est donc fourni sur ces seules pages."
+   }
+  ]
+ },
+ "paquet": {
+  "url": "https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.2/NoxBrowser-0.8.2-setup.exe",
+  "taille": 180074496,
+  "sha256": "4f4afefe21e83c416a3981c9cc9892e0f6a2b3f2d6f16d5997eecccbf06bfea7"
+ }
+}

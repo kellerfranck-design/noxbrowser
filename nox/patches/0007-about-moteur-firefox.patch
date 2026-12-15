@@ -1,0 +1,17 @@
+diff --git a/browser-features/pages-settings/src/app/about/noraneko.tsx b/browser-features/pages-settings/src/app/about/noraneko.tsx
+index daabfca9..7c39dd63 100644
+--- a/browser-features/pages-settings/src/app/about/noraneko.tsx
++++ b/browser-features/pages-settings/src/app/about/noraneko.tsx
+@@ -50,8 +50,10 @@ export default function Page() {
+                 {t("about.browserVersion", {
+                   browserVersion:
+                     constantsData?.MOZ_APP_VERSION.split("@")[0] ?? "unknown",
+-                  firefoxVersion:
+-                    constantsData?.MOZ_APP_VERSION.split("@")[1] ?? "unknown",
++                  // NoxBrowser : moteur Firefox officiel, version sans « @ » (Floorp : « 12.x@162.0 »)
++                  firefoxVersion: constantsData?.MOZ_APP_VERSION.includes("@")
++                    ? constantsData.MOZ_APP_VERSION.split("@")[1]
++                    : constantsData?.MOZ_APP_VERSION ?? "unknown",
+                 })}
+               </p>
+             </div>

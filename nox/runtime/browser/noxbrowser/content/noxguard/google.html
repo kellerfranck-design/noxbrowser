@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0 — NoxGuard : activer la protection Google Safe Browsing (NB-06b) -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src chrome:; font-src chrome:; img-src chrome: data:; script-src chrome:; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>NoxGuard — protection Google</title>
+  <link rel="icon" href="chrome://noxbrowser/content/noxguard/shield.svg">
+  <link rel="stylesheet" href="chrome://noxbrowser/content/noxcontrol/noxcontrol.css">
+  <link rel="stylesheet" href="google.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Protection Google</h1>
+      <p class="tag">NoxGuard · Safe Browsing : avertissement avant les sites d'hameçonnage, les logiciels malveillants et les téléchargements dangereux</p>
+    </div>
+    <div class="summary"><div><b id="state">…</b><span>état actuel</span></div></div>
+  </header>
+
+  <main class="guide">
+    <section>
+      <div class="section-head"><h2>Pourquoi une clé personnelle</h2></div>
+      <p>Firefox protège contre l'hameçonnage et les logiciels malveillants grâce aux listes <b>Google Safe Browsing</b>. Pour les télécharger, il faut une clé d'accès Google. Celle qui est intégrée aux binaires de Mozilla est <b>réservée à Firefox</b> : NoxBrowser ne l'utilise jamais (conditions de Google et de Mozilla).</p>
+      <p>Vous pouvez créer <b>votre propre clé</b>, gratuitement, pour votre usage personnel et non commercial. Comptez 5 minutes avec un compte Google.</p>
+      <p class="hint">Confidentialité : Firefox télécharge les listes et ne demande à Google qu'un fragment d'empreinte quand une adresse ressemble à une adresse dangereuse ; l'adresse visitée n'est pas envoyée. La clé reste dans votre profil, n'est jamais affichée ni journalisée.</p>
+      <p class="hint" id="without">Sans clé, restent actifs : listes de Mozilla (pistage, extensions dangereuses), isolation des sites, bac à sable, HTTPS, signature obligatoire des extensions et votre bloqueur de contenu.</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Obtenir la clé, en 4 étapes</h2></div>
+      <ol class="steps">
+        <li>
+          <b>Créer un projet</b> Google Cloud (gratuit, aucun moyen de paiement n'est demandé pour cette API).
+          Nom suggéré : <code>NoxBrowser personnel</code>.
+          <button type="button" data-url="https://console.cloud.google.com/projectcreate">Ouvrir la création de projet</button>
+        </li>
+        <li>
+          <b>Activer l'API « Safe Browsing »</b> dans ce projet : bouton « Activer ».
+          <button type="button" data-url="https://console.cloud.google.com/apis/library/safebrowsing.googleapis.com">Ouvrir l'API Safe Browsing</button>
+        </li>
+        <li>
+          <b>Créer une clé API</b> : « Créer des identifiants » → « Clé API ». Copiez la clé affichée (elle commence en général par <code>AIza</code>).
+          <button type="button" data-url="https://console.cloud.google.com/apis/credentials">Ouvrir les identifiants</button>
+        </li>
+        <li>
+          <b>Restreindre la clé</b> (recommandé) : modifiez-la, « Restrictions relatives aux API » → « Restreindre la clé » → cochez seulement <i>Safe Browsing API</i>. Laissez « Restrictions relatives aux applications » sur « Aucune ».
+        </li>
+      </ol>
+      <p class="hint">Conditions de Google : <a href="#" data-url="https://developers.google.com/safe-browsing/terms">developers.google.com/safe-browsing/terms</a> (usage non commercial ; pour un usage commercial, Google propose Web Risk).</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Coller et vérifier la clé</h2><span class="hint" id="key-current"></span></div>
+      <div class="row">
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="clé API (AIza…)" size="46" aria-label="Clé API Safe Browsing">
+        <button id="test" type="button">Tester</button>
+        <button id="save" type="button" class="primary" disabled>Enregistrer et redémarrer</button>
+        <button id="remove" type="button" hidden>Retirer ma clé</button>
+      </div>
+      <p id="result" class="result" aria-live="polite"></p>
+      <p class="hint">« Tester » interroge Google avec la même API que le moteur (Safe Browsing v5) et télécharge réellement un extrait des listes que NoxBrowser demandera. Après le redémarrage, l'icône NoxGuard reste orange tant que le premier téléchargement complet n'est pas confirmé, puis passe au vert si rien d'autre n'est à signaler.</p>
+    </section>
+
+    <section id="real" hidden>
+      <div class="section-head"><h2>État réel de la protection</h2><span class="hint" id="real-date"></span></div>
+      <table class="lists"><thead><tr><th>Liste Google</th><th>Nom v5</th><th>État</th></tr></thead><tbody id="lists"></tbody></table>
+      <p id="selftest" class="hint"></p>
+      <div class="row">
+        <button id="run-selftest" type="button">Vérifier la détection maintenant</button>
+        <button type="button" data-url="https://testsafebrowsing.appspot.com/s/phishing.html">Ouvrir la page de test d'hameçonnage de Google</button>
+      </div>
+      <p class="hint">La page de test de Google est sans danger : NoxBrowser doit la bloquer par un écran rouge « Site trompeur ». Les listes « fichiers malveillants connus » et « liste blanche des téléchargements » sont réservées par Google à ses partenaires (dont Mozilla) : elles ne sont pas accessibles avec une clé personnelle. Les fichiers téléchargés restent marqués « provenant d'Internet » pour Windows (SmartScreen, antivirus).</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Autres protections possibles</h2></div>
+      <ul class="alts">
+        <li><b>Bloqueur de contenu</b> (uBlock Origin, signé par Mozilla) : ses listes « Badware risks » et « Malware protection / Phishing » bloquent de nombreux domaines dangereux, sans compte ni clé.</li>
+        <li><b>DNS filtrant</b> (par exemple Quad9, service à but non lucratif) : bloque les domaines malveillants connus pour tout le PC ou seulement pour NoxBrowser (Paramètres → Vie privée et sécurité → DNS via HTTPS → fournisseur personnalisé <code>https://dns.quad9.net/dns-query</code>). Ce choix confie vos requêtes DNS à ce fournisseur : NoxBrowser ne l'active pas à votre place.</li>
+        <li>Ces protections complètent Safe Browsing sans le remplacer.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="google.js"></script>
+</body>
+</html>

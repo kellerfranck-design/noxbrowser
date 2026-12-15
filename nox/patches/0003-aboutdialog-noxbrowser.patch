@@ -1,0 +1,184 @@
+diff --git a/browser-features/pages-aboutDialog/src/AboutDialog.tsx b/browser-features/pages-aboutDialog/src/AboutDialog.tsx
+index f6371c94..d7653e9e 100644
+--- a/browser-features/pages-aboutDialog/src/AboutDialog.tsx
++++ b/browser-features/pages-aboutDialog/src/AboutDialog.tsx
+@@ -100,10 +100,14 @@ export function AboutDialog() {
+ 
+   const [distroAbout, setDistroAbout] = useState("");
+   const [distroId, setDistroId] = useState("");
++  const [appName, setAppName] = useState("Floorp");
++  const [engine, setEngine] = useState("");
+   const [version, setVersion] = useState("");
+   const [isNightly, setIsNightly] = useState(false);
+   const [isEsr, setIsEsr] = useState(false);
+   const [releaseNotesUrl, setReleaseNotesUrl] = useState("");
++  // NoxBrowser : mises à jour par NoxUpdate (celles de Firefox sont désactivées par la politique de NoxBrowser)
++  const [noxUpdate, setNoxUpdate] = useState<{ text: string; ok: boolean } | null>(null);
+   const [updateStatus, setUpdateStatus] = useState<UpdateStatus>({
+     panel: "noUpdater",
+   });
+@@ -148,6 +152,33 @@ export function AboutDialog() {
+ 
+       const rawVersion = Services.appinfo.version;
+       setVersion(AppConstants.MOZ_APP_VERSION_DISPLAY);
++      // NoxBrowser : nom et version du produit, moteur affiché à part (NB-06 : Firefox officiel ; avant : Floorp)
++      const noxVersion = Services.prefs.getStringPref("noxbrowser.displayVersion", "");
++      if (noxVersion) {
++        setAppName(Services.appinfo.name || "NoxBrowser");
++        setVersion(noxVersion);
++        setEngine(AppConstants.MOZ_APP_VERSION_DISPLAY.includes("@")
++          ? `Floorp ${AppConstants.MOZ_APP_VERSION_DISPLAY.split("@")[0]} · Firefox ${Services.appinfo.platformVersion} · build ${Services.appinfo.appBuildID}`
++          : `Moteur Firefox ${Services.appinfo.platformVersion} (Mozilla) · interface Floorp · build ${Services.appinfo.appBuildID}`);
++        // NB-06b : état NoxUpdate à la place du système de mise à jour de Firefox (jamais réactivé)
++        try {
++          const NoxUpdate = ChromeUtils.importESModule("chrome://noxbrowser/content/modules/NoxUpdate.sys.mjs");
++          const show = () => {
++            const st = NoxUpdate.status();
++            const d = st.disponible;
++            setNoxUpdate(st.operation === "telechargement" ? { text: `Téléchargement de NoxBrowser ${d?.displayVersion ?? ""}… ${st.progression ?? 0} %`, ok: false }
++              : d ? { text: `NoxBrowser ${d.displayVersion} est ${st.pret === d.version ? "prêt à installer" : "disponible"}${d.securite ? " (mise à jour de sécurité)" : ""}.`, ok: false }
++              : st.erreur ? { text: st.erreur.texte, ok: false }
++              : st.derniereVerification ? { text: `NoxBrowser est à jour (vérifié le ${new Date(st.derniereVerification).toLocaleDateString("fr-FR")}).`, ok: true }
++              : { text: "Mises à jour gérées par NoxUpdate.", ok: true });
++          };
++          show();
++          const off = NoxUpdate.onChange(show);
++          return () => { off(); globalThis.removeEventListener("keydown", onKeydown); };
++        // deno-lint-ignore no-empty
++        } catch {}
++        return () => globalThis.removeEventListener("keydown", onKeydown);
++      }
+       if (/a\d+$/.test(rawVersion)) setIsNightly(true);
+       if (AppConstants.IS_ESR) setIsEsr(true);
+ 
+@@ -276,7 +307,30 @@ export function AboutDialog() {
+ 
+   // ── Update UI ───────────────────────────────────────────────────────────────
+ 
++  const openNoxUpdates = () => {
++    const win = Services.wm.getMostRecentWindow("navigator:browser");
++    win?.openPreferences("paneAbout");
++    win?.focus();
++    globalThis.close();
++  };
++
+   const renderUpdateSection = () => {
++    if (noxUpdate)
++      return (
++        <div class="ad-error-col">
++          <span class={noxUpdate.ok ? "ad-status-ok" : "ad-status-text"}>{noxUpdate.text}</span>
++          <button
++            type="button"
++            ref={actionButtonRef}
++            class="ad-btn ad-btn-primary"
++            id="nox-updates"
++            onClick={openNoxUpdates}
++          >
++            Mises à jour de NoxBrowser…
++          </button>
++        </div>
++      );
++
+     if (updateStatus.panel === "idle")
+       return (
+         <button
+@@ -375,13 +429,14 @@ export function AboutDialog() {
+             alt=""
+             aria-hidden="true"
+           />
+-          <h1 class="ad-name">Floorp</h1>
++          <h1 class="ad-name">{appName}</h1>
+           <div class="ad-version">
+             {t("aboutDialog.version")} {version || "…"}
+             {channelBadge && (
+               <span class="ad-badge">{channelBadge}</span>
+             )}
+           </div>
++          {engine && <div class="ad-version" id="nox-engine">{engine}</div>}
+           <div class="ad-update-area" aria-live="polite" aria-atomic="true">
+             {renderUpdateSection()}
+           </div>
+@@ -403,8 +458,23 @@ export function AboutDialog() {
+                 <span class="ad-community-icon">
+                   <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+                 </span>
+-                GitHub
++                {engine ? "Floorp" : "GitHub"}
+               </a>
++              {/* NoxBrowser : canaux communautaires de Floorp masqués (ils ne concernent pas NoxBrowser) ;
++                  les sources de Firefox sont citées à côté de celles de Floorp. */}
++              {engine ? (
++                <a
++                  href="#"
++                  class="ad-community-item"
++                  onClick={(e) => {
++                    e.preventDefault();
++                    openExternalUrl("https://github.com/mozilla-firefox/firefox");
++                  }}
++                >
++                  Firefox
++                </a>
++              ) : (
++                <>
+               <a
+                 href="#"
+                 class="ad-community-item"
+@@ -444,6 +514,8 @@ export function AboutDialog() {
+                 </span>
+                 Reddit
+               </a>
++                </>
++              )}
+             </div>
+           </section>
+ 
+@@ -459,7 +531,8 @@ export function AboutDialog() {
+                     openHelpLink("firefox-help");
+                   }
+                 }}
+-                data-l10n-id="aboutdialog-help-user"
++                key={engine ? "nox-help" : "help"}
++                data-l10n-id={engine ? undefined : "aboutdialog-help-user"}
+               >
+                 {t("aboutDialog.links.help")}
+               </a>
+@@ -508,7 +581,8 @@ export function AboutDialog() {
+               e.preventDefault();
+               openExternalUrl(releaseNotesUrl!);
+             }}
+-            data-l10n-id="releaseNotes-link"
++            key={engine ? "nox-notes" : "notes"}
++            data-l10n-id={engine ? undefined : "releaseNotes-link"}
+           >
+             {t("aboutDialog.links.releaseNotes")}
+           </a>
+@@ -519,10 +593,12 @@ export function AboutDialog() {
+             e.preventDefault();
+             openExternalUrl("about:license");
+           }}
++          key={engine ? "nox-license" : "license"}
+           data-l10n-id="bottomLinks-license"
+         >
+           {t("aboutDialog.links.licensing")}
+         </a>
++        {!engine && (
+         <a
+           href="#"
+           onClick={(e) => {
+@@ -533,6 +609,8 @@ export function AboutDialog() {
+         >
+           {t("aboutDialog.links.privacy")}
+         </a>
++        )}
++        {!engine && (
+         <a
+           href="#"
+           onClick={(e) => {
+@@ -543,6 +621,7 @@ export function AboutDialog() {
+         >
+           {t("aboutDialog.links.terms")}
+         </a>
++        )}
+         <p class="ad-tm">{t("aboutDialog.trademark")}</p>
+       </footer>
+     </main>

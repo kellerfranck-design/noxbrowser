@@ -1,0 +1,24 @@
+{
+  "_note": "Distribution publique de NoxBrowser (scripts/distribution/preparer-distribution.py). Les mises à jour sont lues sur GitHub (raw), la page est servie par Netlify depuis le même dépôt.",
+  "depot": "kellerfranck-design/noxbrowser",
+  "branche": "main",
+  "site": "https://noxbrowser.netlify.app",
+  "canal": "alpha",
+  "auteurGit": "NoxLab",
+  "fichiersSource": [
+    "nox",
+    "scripts/package",
+    "scripts/noxhub",
+    "scripts/apply-nox.ps1",
+    "scripts/fetch-upstream.ps1",
+    "scripts/dev.ps1",
+    "scripts/distribution",
+    "distribution",
+    "upstream.lock.json",
+    "NOTICE.md",
+    "CHANGELOG.md",
+    "PHILOSOPHIE.md",
+    "ARCHITECTURE.md"
+  ],
+  "noreply": "267908569+kellerfranck-design@users.noreply.github.com"
+}

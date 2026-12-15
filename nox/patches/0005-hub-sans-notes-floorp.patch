@@ -1,0 +1,13 @@
+diff --git a/browser-features/pages-settings/src/app/updates/page.tsx b/browser-features/pages-settings/src/app/updates/page.tsx
+index 7b11f41..b46d639 100644
+--- a/browser-features/pages-settings/src/app/updates/page.tsx
++++ b/browser-features/pages-settings/src/app/updates/page.tsx
+@@ -303,7 +303,7 @@ export default function Page() {
+       </div>
+ 
+       <div className="flex flex-col gap-8 pl-6">
+-        <ReleaseNotesSettings />
++        {/* NoxBrowser : notes de version de Floorp (blog financé par la publicité) retirées, sans objet pour NoxBrowser */}
+         <Card>
+           <CardHeader>
+             <CardTitle>{t("updates.experiments.title")}</CardTitle>

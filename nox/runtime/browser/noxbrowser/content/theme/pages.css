@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * NoxBrowser (NB-05e) — pages internes de Firefox (réglages, extensions, téléchargements…) aux couleurs NoxLab.
+ * En thème sombre seulement, et seulement sur ces adresses : aucun site web n'est concerné. Firefox 161 y utilise
+ * des gris bleutés/violacés (#1C1B22, #23222B, #2B2A33) et un accent bleu ; mêmes jetons, couleurs NoxLab.
+ * Chargé par NoxTheme.sys.mjs (feuille « utilisateur », la seule où @-moz-document est permis). */
+@-moz-document url-prefix("about:preferences"), url-prefix("about:settings"), url-prefix("about:addons"),
+  url-prefix("about:downloads"), url-prefix("about:processes"), url-prefix("about:support"), url-prefix("about:profiles"),
+  url-prefix("about:logins"), url-prefix("about:protections"), url-prefix("about:certificate"), url-prefix("about:config"),
+  url-prefix("about:privatebrowsing"), url-prefix("about:sessionrestore"), url-prefix("about:welcomeback"),
+  url-prefix("about:neterror"), url-prefix("about:certerror"), url-prefix("about:blocked"), url-prefix("about:policies"),
+  url-prefix("about:license"), url-prefix("about:rights"), url-prefix("about:robots"), url-prefix("about:crashes"),
+  url-prefix("about:debugging"), url-prefix("about:memory"), url-prefix("about:url-classifier"), url-prefix("about:sync-log") {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color-canvas: #0E0E0D !important;
+      --background-color-box: #171716 !important;
+      --background-color-list-item-hover: #2C2B28 !important;
+      --text-color: #ECE7DC !important;
+      --text-color-deemphasized: #8F8B83 !important;
+      --border-color: #2C2B28 !important;
+      --border-color-deemphasized: #2C2B28 !important;
+      --border-color-interactive: #4A4843 !important;
+      --icon-color: #ECE7DC !important;
+      --color-accent-primary: #E0392B !important;
+      --color-accent-primary-hover: #C73224 !important;
+      --color-accent-primary-active: #9E2318 !important;
+      --link-color: #FF8A7A !important;
+      --link-color-hover: #FFB2A6 !important;
+      --link-color-active: #E0392B !important;
+      --focus-outline-color: #E0392B !important;
+      --button-background-color: #2C2B28 !important;
+      --button-background-color-hover: #4A4843 !important;
+      --button-background-color-active: #4A4843 !important;
+      --button-text-color: #ECE7DC !important;
+      --button-background-color-primary: #E0392B !important;
+      --button-background-color-primary-hover: #C73224 !important;
+      --button-background-color-primary-active: #9E2318 !important;
+      --button-text-color-primary: #0E0E0D !important;
+      --table-background-color: #171716 !important;
+      --table-header-background-color: #2C2B28 !important;
+      --table-row-background-color-alternate: #1C1B19 !important;
+      --in-content-page-background: #0E0E0D !important;
+      --in-content-page-color: #ECE7DC !important;
+      --in-content-box-background: #171716 !important;
+      --in-content-box-border-color: #2C2B28 !important;
+      --in-content-item-hover: #2C2B28 !important;
+      --in-content-item-selected: #9E2318 !important;
+      --in-content-primary-button-background: #E0392B !important;
+      --in-content-primary-button-text-color: #0E0E0D !important;
+    }
+    moz-card { --card-background-color: #171716 !important; background-color: #171716 !important; }
+  }
+}

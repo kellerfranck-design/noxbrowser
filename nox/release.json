@@ -1,0 +1,33 @@
+{
+  "name": "NoxBrowser",
+  "version": "0.8.2",
+  "channel": "alpha",
+  "displayVersion": "0.8.2 Alpha",
+  "vendor": "NoxLab",
+  "remotingName": "noxbrowser",
+  "profileDir": "NoxLab\\NoxBrowser",
+  "aumid": "NoxLab.NoxBrowser",
+  "engine": {
+    "type": "firefox",
+    "firefoxVersion": "162.0",
+    "buildID": "20261202184225",
+    "signer": "Mozilla Corporation",
+    "source": "https://archive.mozilla.org/pub/firefox/releases/162.0/",
+    "langpacks": [
+      "fr"
+    ],
+    "_note": "Binaires officiels de Mozilla, vérifiés et préparés par scripts/package/prepare_firefox.py (NB-06)."
+  },
+  "ui": {
+    "name": "Floorp",
+    "version": "12.21.5",
+    "commit": "580f77f41afc370f69f54951927813ce18dc4eaf",
+    "repository": "https://github.com/Floorp-Projects/Floorp.git",
+    "firefoxTarget": "162.0",
+    "_note": "Interface Floorp construite depuis ses sources (MPL-2.0), sans son moteur modifié."
+  },
+  "update": {
+    "manifestURL": "https://raw.githubusercontent.com/kellerfranck-design/noxbrowser/main/canal/alpha/noxupdate.json",
+    "_note": "Canal public (0.8.2) : dépôt GitHub kellerfranck-design/noxbrowser, dossier canal/alpha, préparé par scripts/distribution/preparer-distribution.py. Fichiers signés ; installateurs dans les versions (Releases) GitHub."
+  }
+}

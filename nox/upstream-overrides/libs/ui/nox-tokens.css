@@ -1,0 +1,61 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * NoxBrowser — palette NoxLab pour toutes les pages internes (réglages, accueil…).
+ * Chargé juste après tokens.css (import ajouté par nox/i18n-rename.json, « literals »).
+ * Thème sombre unique : noir, rouge profond, anthracite. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("chrome://noxbrowser/content/fonts/Archivo-variable-latin.woff2") format("woff2");
+}
+:root,
+:root[data-theme],
+:root[data-theme="dark"],
+:root[data-theme="light"] {
+  --floorp-brand-deep: #0E0E0D;
+  --floorp-brand: #E0392B;
+  --floorp-brand-hover: #9E2318;
+  --floorp-canvas: #0E0E0D;
+  --floorp-subtle: #171716;
+  --floorp-surface: #171716;
+  --floorp-ink: #ECE7DC;
+  --floorp-muted: #8F8B83;
+  --floorp-line: #2C2B28;
+  --floorp-control-border: #4A4843;
+  --floorp-switch-on: #E0392B;
+  --floorp-switch-off: #4A4843;
+  --floorp-action: #E0392B;
+  --floorp-focus: #E0392B;
+  --floorp-on-purple: #ECE7DC;
+  --floorp-on-purple-muted: #8F8B83;
+  --floorp-focus-dark: #F2C230;
+  --floorp-danger: #FF8A7A;
+  --floorp-warning: #F2C230;
+  --floorp-success: #8FC79A;
+  --floorp-font: "Archivo", Inter, "Noto Sans JP", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+/* Les pages de réglages redéfinissent l'accent sur la palette violette de Chakra via
+ * .floorp-standard-ui (globals.css, chargé après ce fichier) : spécificité doublée pour
+ * rester prioritaire, et palette « purple » de Chakra ramenée aux couleurs NoxLab
+ * (boutons, interrupteurs et anneaux de focus qui l'utilisent directement). */
+:root:root,
+.floorp-standard-ui.floorp-standard-ui,
+.dark.dark {
+  --floorp-action: #E0392B;
+  --floorp-brand: #E0392B;
+  --floorp-focus: #E0392B;
+  --chakra-colors-purple-solid: #E0392B;
+  --chakra-colors-purple-fg: #E0392B;
+  --chakra-colors-purple-contrast: #ECE7DC;
+  --chakra-colors-purple-muted: #4A1A15;
+  --chakra-colors-purple-subtle: #2A1311;
+  --chakra-colors-purple-emphasized: #9E2318;
+  --chakra-colors-purple-focus-ring: #E0392B;
+  --chakra-colors-purple-border: #9E2318;
+}
+
+/* NB-05e : lien d'évitement (« aller au contenu », visible au clavier) : texte violet foncé hérité */
+.floorp-skip.floorp-skip { color: #ECE7DC !important; background-color: #9E2318 !important; }

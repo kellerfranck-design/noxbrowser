@@ -1,0 +1,122 @@
+{
+  "description": "Renommage Floorp -> NoxBrowser dans les textes visibles. Appliqué par nox/tools/rename_i18n.py (via scripts/apply-nox.ps1).",
+  "from": "Floorp",
+  "to": "NoxBrowser",
+  "files": [
+    "i18n/*/browser-chrome.json",
+    "i18n/*/default.json",
+    "browser-features/pages-*/src/lib/i18n/locales/*.json"
+  ],
+  "keepKeysMatching": "trademark|ipProtection\\.terms|repository|releaseNotes|noraneko|licen[cs]e|credit|sponsor|donat|blog|commandPalette\\.categories",
+  "keepTokens": [
+    "Floorp-Projects",
+    "Floorp VPN",
+    "Floorp OS",
+    "floorp.app",
+    "Floorp Projects"
+  ],
+  "why": {
+    "trademark/licence/credit/repository": "mentions légales et attributions à préserver (MPL-2.0, marques)",
+    "ipProtection / Floorp VPN": "service fourni par Floorp/Mozilla : le renommer laisserait croire que NoxBrowser l'opère",
+    "releaseNotes/blog/sponsor": "texte décrivant le financement du projet Floorp",
+    "noraneko": "description historique du moteur de test de Floorp",
+    "htmlTitles": "titre <title> des pages internes (onglet « Floorp Hub »)",
+    "literals": "nom de produit ({{productName}}), texte alternatif du logo, palette NoxLab (import de nox-tokens.css et violets codés en dur); NB-05c : libellés « Floorp Hub » écrits en dur dans le code (bouton des paramètres, menu du Hub)"
+  },
+  "htmlTitles": [
+    "browser-features/pages-*/index.html"
+  ],
+  "literals": [
+    {
+      "files": "browser-features/pages-*/src/lib/i18n/i18n.ts",
+      "from": "productName: \"Floorp\"",
+      "to": "productName: \"NoxBrowser\""
+    },
+    {
+      "files": "libs/ui/brand.tsx",
+      "from": "alt=\"Floorp\"",
+      "to": "alt=\"NoxBrowser\""
+    },
+    {
+      "files": "libs/ui/page.css",
+      "from": "@import \"./tokens.css\";",
+      "to": "@import \"./tokens.css\";@import \"./nox-tokens.css\";",
+      "unless": "nox-tokens.css"
+    },
+    {
+      "files": "browser-features/pages-settings/src/components/common/sidebar.module.css",
+      "from": "rgb(215 205 234",
+      "to": "rgb(236 231 220"
+    },
+    {
+      "files": "browser-features/pages-settings/src/components/common/sidebar.module.css",
+      "from": "#aa86ff",
+      "to": "#E0392B"
+    },
+    {
+      "files": "browser-features/pages-settings/src/components/common/sidebar.module.css",
+      "from": "rgb(21 19 27",
+      "to": "rgb(14 14 13"
+    },
+    {
+      "files": "libs/ui/dialog.module.css",
+      "from": "rgb(21 19 27",
+      "to": "rgb(14 14 13"
+    },
+    {
+      "files": "browser-features/pages-settings/src/app/dashboard/home.module.css",
+      "from": "#21113f15",
+      "to": "#0E0E0D66"
+    },
+    {
+      "files": "browser-features/pages-settings/src/app/dashboard/home.module.css",
+      "from": "#bba8ed",
+      "to": "#8F8B83"
+    },
+    {
+      "files": "browser-features/pages-welcome/src/**/*.module.css",
+      "from": "#5309e8",
+      "to": "#E0392B"
+    },
+    {
+      "files": "bridge/startup/src/about-preferences.ts",
+      "from": "hubButton.textContent = \"Floorp Hub\";",
+      "to": "hubButton.textContent = \"NoxBrowser Hub\";"
+    },
+    {
+      "files": "bridge/startup/src/about-preferences.ts",
+      "from": "\"Floorp-specific settings such as the panel sidebar, Workspaces, and mouse gestures are managed in Floorp Hub.\"",
+      "to": "\"NoxBrowser-specific settings such as the panel sidebar, Workspaces, and mouse gestures are managed in NoxBrowser Hub.\""
+    },
+    {
+      "files": "bridge/startup/src/about-preferences.ts",
+      "from": "buttonLabel: \"Open Floorp Hub\"",
+      "to": "buttonLabel: \"Open NoxBrowser Hub\""
+    },
+    {
+      "files": "bridge/startup/src/about-preferences.ts",
+      "from": "disable Floorp Start from Floorp Hub (about:hub#/features/design).",
+      "to": "disable NoxBrowser Start from NoxBrowser Hub (about:hub#/features/design)."
+    },
+    {
+      "files": "bridge/startup/src/about-preferences.ts",
+      "from": "buttonLabel: \"Open Floorp Hub — Design\"",
+      "to": "buttonLabel: \"Open NoxBrowser Hub — Design\""
+    },
+    {
+      "files": "i18n/fr-FR/*.json",
+      "from": "la Plateforme de NoxBrowser",
+      "to": "NoxBrowser Hub"
+    },
+    {
+      "files": "browser-features/pages-*/src/lib/i18n/locales/fr-FR.json",
+      "from": "la Plateforme de NoxBrowser",
+      "to": "NoxBrowser Hub"
+    },
+    {
+      "files": "browser-features/chrome/common/hub-panel-menu/HubPanelMenu.tsx",
+      "from": "defaultValue: \"Floorp Hub\"",
+      "to": "defaultValue: \"NoxBrowser Hub\""
+    }
+  ]
+}

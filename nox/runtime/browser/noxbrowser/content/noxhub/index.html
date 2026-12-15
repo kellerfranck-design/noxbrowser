@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <!-- NB-11/12 : la page elle-même ne fait aucune requête (connect-src 'none') ; les contenus en ligne passent par
+       NoxHubData.sys.mjs (cache local, requêtes anonymes). Images distantes en HTTPS seulement, chargées à la demande. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src chrome:; font-src chrome:; img-src chrome: https: blob:; script-src chrome:; connect-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>NoxHub</title>
+  <link rel="icon" href="chrome://noxbrowser/content/icons/noxbrowser-32.png">
+  <link rel="stylesheet" href="noxhub.css">
+</head>
+<body>
+  <!-- NB-12 : gaming d'abord (colonne principale + colonne de droite), écosystème NoxLab ensuite. Aucune animation
+       continue, aucune minuterie ; images en chargement différé ; contenus en ligne seulement à l'affichage. -->
+  <header class="hero" id="hero">
+    <img class="hero-img" id="hero-img" alt="" decoding="async" hidden>
+    <div class="hero-in">
+      <div class="hero-top">
+        <a class="brand" href="#" id="brand" aria-label="NoxHub, haut de page">
+          <img class="emblem" src="chrome://noxbrowser/content/icons/noxbrowser.svg" alt="" width="52" height="52">
+          <span>
+            <span class="wordmark">Nox<b>Hub</b></span>
+            <span class="tag">Gaming · Découvertes · Nostalgie · NoxLabel</span>
+          </span>
+        </a>
+        <div class="tools">
+          <button id="refresh" type="button" class="icon" title="Actualiser les contenus NoxHub maintenant" aria-label="Actualiser les contenus NoxHub maintenant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+          <button id="settings-open" type="button" class="perso" title="Personnaliser NoxHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13.5 7.5l3 3"/></svg>Personnaliser</button>
+        </div>
+      </div>
+      <div class="status-line">
+        <a id="guard" class="guard" hidden href="chrome://noxbrowser/content/noxcontrol/index.html#protections"></a>
+        <button id="maj" type="button" class="maj" hidden></button>
+      </div>
+      <form id="search" class="search" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="q" type="search" placeholder="Rechercher sur Internet…" aria-label="Rechercher sur Internet ou saisir une adresse" autofocus>
+      </form>
+    </div>
+  </header>
+
+  <section id="import" class="import" hidden aria-labelledby="import-title">
+    <h2 id="import-title">Importer vos données</h2>
+    <p>Récupérez vos favoris, mots de passe, historique et autres données depuis un autre navigateur installé (Opera, Chrome, Edge, Firefox…) ou depuis un fichier de favoris ou de mots de passe. Rien n'est envoyé sur Internet.</p>
+    <p class="note">Depuis Floorp : menu Démarrer › <b>NoxBrowser - outils</b> › <b>Importer depuis Floorp</b>, navigateurs fermés.</p>
+    <div class="import-actions">
+      <button id="import-go" type="button" class="primary">Importer vos données…</button>
+      <button id="import-later" type="button" class="ghost">Plus tard</button>
+      <button id="import-never" type="button" class="ghost">Ne plus afficher</button>
+    </div>
+  </section>
+
+  <main id="top" class="layout">
+    <div class="col col-main" id="col-main">
+
+      <section data-id="raccourcis" class="quick" aria-label="Accès rapides" hidden>
+        <ul id="tiles" class="tiles"></ul>
+        <div id="edit-bar" class="edit-bar" hidden>
+          <button id="add" type="button">+ Ajouter un raccourci</button>
+          <button id="reset" type="button" class="ghost">Réinitialiser</button>
+          <button id="edit-done" type="button" class="primary">Terminer</button>
+          <span class="hint">Enregistrés dans ce profil, sur cet ordinateur. Le logo du site s'affiche de lui-même pour les sites connus.</span>
+        </div>
+      </section>
+
+      <section data-id="une" class="une" aria-label="À la une" hidden>
+        <img class="une-img" alt="" decoding="async">
+        <div class="une-body">
+          <span class="kicker"></span>
+          <h2 class="une-title"></h2>
+          <p class="une-sub"></p>
+          <a class="cta" hidden></a>
+        </div>
+        <div class="dots" role="tablist" aria-label="Choisir l'article à la une"></div>
+      </section>
+
+      <section data-id="categories" class="cats" aria-label="Rubriques gaming" hidden>
+        <button type="button" class="cat" data-cat="moinsCher"><img alt="" loading="lazy" decoding="async"><span class="cat-txt"><b>Jouer moins cher</b><span>Promotions, jeux gratuits et bons plans</span></span></button>
+        <button type="button" class="cat" data-cat="nostalgie"><img alt="" loading="lazy" decoding="async"><span class="cat-txt"><b>Nostalgie</b><span>Redécouvrir nos classiques sur PC et machines modernes</span></span></button>
+        <button type="button" class="cat" data-cat="alternatif"><img alt="" loading="lazy" decoding="async"><span class="cat-txt"><b>Gaming alternatif</b><span>Mods, émulation et projets communautaires</span></span></button>
+      </section>
+
+      <section data-id="chroniques" id="chroniques" class="chron" aria-labelledby="chron-title" hidden>
+        <div class="chron-head">
+          <h2 id="chron-title"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Les chroniques du joueur</h2>
+          <span class="by">Par Noxius</span>
+        </div>
+        <p class="chron-intro">Articles, découvertes, tests et expériences autour des serveurs, MMORPG, jeux cultes et projets communautaires.</p>
+        <ul class="chron-list"></ul>
+        <p class="more"><button type="button" class="more-btn" data-more="chroniques" hidden>Toutes les chroniques</button></p>
+      </section>
+    </div>
+
+    <aside class="col col-side" id="col-side">
+      <section data-id="bonsplans" id="bonsplans" class="side-card" aria-labelledby="bp-title" hidden>
+        <div class="side-head">
+          <h2 id="bp-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Bons plans du moment</h2>
+          <button type="button" class="link-btn" data-open="moinsCher">Tout voir →</button>
+        </div>
+        <ul class="deals-mini"><li class="muted">Chargé à l'affichage.</li></ul>
+        <p class="attrib small"></p>
+      </section>
+
+      <section data-id="hier" class="side-card hier" aria-labelledby="ha-title" hidden>
+        <div class="side-head"><h2 id="ha-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v3a3 3 0 0 1-5.4 1.8L14.5 15h-5l-1.1 1.8A3 3 0 0 1 3 15v-3a4 4 0 0 1 4-4z"/><path d="M8 11v3M6.5 12.5h3"/></svg>Hier et aujourd'hui</h2>
+          <button type="button" class="link-btn" data-open="nostalgie">Tout voir →</button></div>
+        <div class="ha"></div>
+      </section>
+
+      <section data-id="nlcard" class="nl-card" aria-label="NoxLabel" hidden>
+        <a href="#noxius" class="nl-link">
+          <img src="img/voix.webp" alt="" loading="lazy" decoding="async">
+          <span class="nl-txt"><b>NoxLabel</b><span>Musique · Créations · Projets indépendants</span></span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+      </section>
+    </aside>
+
+    <div class="col col-bas" id="col-bas">
+      <section data-id="labo" id="labo" class="eco" aria-labelledby="lab-title" hidden>
+        <h2 id="lab-title">Découvrir le laboratoire NoxLab</h2>
+        <p class="eco-intro">Nos logiciels, nos recherches et nos créations numériques.</p>
+        <ul class="eco-grid" data-list="labo"></ul>
+        <p class="more"><button type="button" class="more-btn" data-more="labo">Découvrir tous nos logiciels et projets</button></p>
+      </section>
+
+      <section data-id="sites" id="sites" class="eco" aria-labelledby="sites-title" hidden>
+        <h2 id="sites-title">Nos univers sur le Web</h2>
+        <ul class="eco-grid sites-grid" data-list="sites"></ul>
+      </section>
+
+      <section data-id="noxius" id="noxius" class="eco noxius" aria-labelledby="nx-title" hidden>
+        <div class="nx">
+          <img src="img/ignition.webp" alt="Pochette de l'album IGNITION – Point Zéro" loading="lazy" decoding="async" width="200" height="200">
+          <div>
+            <h2 id="nx-title">L'univers Noxius</h2>
+            <p class="eco-intro">Dernières sorties, musique, clips et créations artistiques.</p>
+            <ul class="list" data-list="sorties"></ul>
+            <ul class="list" data-list="clips"></ul>
+            <p class="more"><a class="more-btn" href="https://noxius-officiel.netlify.app/">Découvrir l'artiste →</a>
+              <button type="button" class="more-btn" data-more="noxlabel">Toute la discographie et les clips</button></p>
+          </div>
+        </div>
+        <p class="socials" data-list="reseaux" aria-label="Réseaux officiels"></p>
+        <p class="signature">Une création indépendante NoxLabel.</p>
+      </section>
+
+      <section data-id="bientot" class="soon" aria-labelledby="soon-title" hidden>
+        <h2 id="soon-title">Bientôt sur NoxLab</h2>
+        <ul data-list="bientot"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="legal">
+    <p class="motto"><img src="chrome://noxbrowser/content/icons/noxbrowser.svg" alt="" width="26" height="26"><b>NoxBrowser</b><span>La passion du jeu. La liberté du Web.</span></p>
+    <span id="ed-source"></span>
+    NoxBrowser — projet NoxLab indépendant, basé sur Floorp et Mozilla Firefox (MPL 2.0).
+    Floorp et Firefox sont des marques de leurs détenteurs. Logos des plateformes : marques de leurs détenteurs (tracés Simple Icons, CC0). Police Archivo : SIL Open Font License 1.1.
+  </footer>
+
+  <!-- « Voir tout » : catalogue construit seulement à l'ouverture -->
+  <dialog id="catalogue" class="catalogue" aria-labelledby="cat-title">
+    <form method="dialog" class="cat-head">
+      <h2 id="cat-title"></h2>
+      <button value="close" class="icon" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </form>
+    <div class="cat-filters" role="tablist"></div>
+    <div class="cat-body"></div>
+  </dialog>
+
+  <dialog id="settings" aria-labelledby="set-title">
+    <form method="dialog">
+      <h2 id="set-title">Personnaliser NoxHub</h2>
+      <fieldset>
+        <legend>Accueil</legend>
+        <label><input type="radio" name="mode" value="riche"> Complet : gaming, chroniques et univers NoxLab</label>
+        <label><input type="radio" name="mode" value="minimal"> Minimaliste : recherche et raccourcis, aucune activité réseau</label>
+      </fieldset>
+      <fieldset>
+        <legend>Apparence</legend>
+        <label><input type="radio" name="fond" value="editorial"> Fond éditorial (suit l'article à la une)</label>
+        <label><input type="radio" name="fond" value="perso"> Mon image <button type="button" id="set-fond-choisir" class="ghost">Choisir une image…</button></label>
+        <label><input type="radio" name="fond" value="aucun"> Sans image</label>
+        <input type="file" id="set-fond-fichier" accept="image/jpeg,image/png,image/webp" hidden>
+        <p class="muted small" id="set-fond-info"></p>
+        <div class="accents" id="set-accents" role="radiogroup" aria-label="Couleur d'accentuation"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Rubriques (affichage et ordre)</legend>
+        <ol id="set-sections" class="set-sections"></ol>
+      </fieldset>
+      <fieldset>
+        <legend>Musique dans la barre latérale</legend>
+        <p class="muted small">Le service choisi s'ajoute à la barre latérale. Il ne se charge qu'à son ouverture et la musique continue quand le panneau est masqué. Clic droit sur son icône › « Décharger » pour libérer la mémoire.</p>
+        <div id="set-musique" class="set-musique"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Sources gaming</legend>
+        <div id="set-gaming" class="set-gaming"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Contenus en ligne</legend>
+        <label><input type="checkbox" id="set-online"> Actualiser les contenus en ligne (cache local ; aucune requête quand c'est décoché)</label>
+        <p class="muted" id="set-cache"></p>
+        <button type="button" id="set-clear" class="ghost">Vider le cache</button>
+      </fieldset>
+      <div class="set-actions">
+        <button type="button" id="set-reset" class="ghost">Agencement par défaut</button>
+        <button value="close" class="primary">Terminer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="tile-tpl">
+    <li class="tile">
+      <a class="tile-link">
+        <span class="tile-logo" aria-hidden="true"></span>
+        <span class="tile-name"></span>
+      </a>
+      <div class="tile-edit">
+        <label>Nom <input class="f-name" maxlength="40"></label>
+        <label>Adresse <input class="f-url" placeholder="https://…" maxlength="500"></label>
+        <label>Description <input class="f-desc" maxlength="80"></label>
+        <div class="tile-edit-actions">
+          <button type="button" class="up" title="Monter" aria-label="Monter">↑</button>
+          <button type="button" class="down" title="Descendre" aria-label="Descendre">↓</button>
+          <button type="button" class="del danger">Supprimer</button>
+        </div>
+      </div>
+    </li>
+  </template>
+
+  <script src="noxhub.js"></script>
+</body>
+</html>

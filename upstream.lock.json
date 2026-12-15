@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "upstream": {
+    "name": "Floorp",
+    "repository": "https://github.com/Floorp-Projects/Floorp.git",
+    "tag": null,
+    "branch": "main",
+    "commit": "580f77f41afc370f69f54951927813ce18dc4eaf",
+    "version": "12.21.5",
+    "license": "MPL-2.0",
+    "firefoxBase": "162.0",
+    "note": "Sources de l'INTERFACE Floorp seulement (NB-06). Commit « release-12.21.5 » du 6 décembre 2026, pas encore étiqueté : épinglé par son empreinte."
+  },
+  "engine": {
+    "name": "Firefox",
+    "version": "162.0",
+    "buildID": "20261202184225",
+    "source": "https://archive.mozilla.org/pub/firefox/releases/162.0/",
+    "installerSha256": "d39a510cb4c0053ff75619cd7ef2a26e6eb7cea7f3b0ba1dcc441d2002431990",
+    "langpackFrSha256": "799313a99c29d926e62d09f87be2d58e11a7881e688fe5abf40ae8622c0d3e06",
+    "gpgKey": "14F26682D0916CDD81E37B6D61B7B526D98F0353",
+    "note": "Binaires officiels signés par Mozilla Corporation, vérifiés par scripts/package/prepare_firefox.py (GPG, SHA256SUMS, Authenticode)."
+  },
+  "lockedOn": "2026-12-08"
+}

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoxBrowser — La passion du jeu. La liberté du Web.</title>
+<meta name="description" content="NoxBrowser, le navigateur pensé pour les joueurs : rapide, fiable, sécurisé, sans publicité invasive, basé sur Firefox et personnalisable. Gratuit pour Windows 10 et 11.">
+<meta property="og:title" content="NoxBrowser — La passion du jeu. La liberté du Web.">
+<meta property="og:description" content="Rapide, fiable, sécurisé, sans publicité invasive, basé sur Firefox. Le navigateur pensé pour les joueurs. Gratuit, pour Windows 10 et 11.">
+<meta property="og:image" content="{{URL_SITE}}/img/noxhub.webp">
+<link rel="icon" href="img/noxbrowser.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="img/noxbrowser.svg" alt="" width="36" height="36"><span>NOX<b>BROWSER</b></span></a>
+  <nav><a href="#pourquoi">Pourquoi NoxBrowser</a><a href="#apercu">Aperçu</a><a href="#installer">Installer</a><a href="#confiance">Sécurité</a><a href="{{URL_SOURCE}}">Code source</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <p class="tag">Version {{VERSION_AFFICHEE}} · {{DATE}}</p>
+  <h1>La passion du jeu.<br><em>La liberté du Web.</em></h1>
+  <p class="lead">Le navigateur pensé pour les joueurs. Basé sur Firefox, sans publicité invasive, il vous accueille
+    avec l'actualité du jeu vidéo, les bons plans du moment et vos classiques.</p>
+  <ul class="pills">
+    <li>Rapide</li><li>Fiable</li><li>Sécurisé</li><li>Sans publicité invasive</li>
+    <li>Basé sur Firefox</li><li>Personnalisable</li><li>Pensé pour les joueurs</li>
+  </ul>
+  <div class="cta">
+    <a class="btn" href="{{URL_SETUP}}" id="telecharger">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+      Télécharger NoxBrowser
+    </a>
+    <p class="meta">Windows 10 et 11 (64 bits) · {{TAILLE}} · gratuit · sans droits administrateur</p>
+    <p class="meta"><a href="{{URL_VERSIONS}}">Toutes les versions et notes de mise à jour</a></p>
+  </div>
+  <p class="alpha"><b>Alpha</b> : NoxBrowser est jeune et évolue vite. Les mises à jour arrivent automatiquement.</p>
+</section>
+
+<section id="apercu" class="shot">
+  <img src="img/noxhub.webp" srcset="img/noxhub-800.webp 800w, img/noxhub.webp 1600w" sizes="(max-width: 900px) 100vw, 1100px"
+       alt="NoxHub : la une gaming, les bons plans, Hier et aujourd'hui" width="1600" height="1241" loading="lazy">
+</section>
+
+<section id="pourquoi" class="why">
+  <h2>Pourquoi NoxBrowser ?</h2>
+  <p class="why-lead">Ce qui le distingue des autres navigateurs.</p>
+  <div class="cards">
+    <article class="feature"><h3>Pensé pour les joueurs</h3>
+      <p>Votre page d'accueil, NoxHub, parle de jeu vidéo : la une, les promotions et jeux gratuits du moment,
+        « Hier et aujourd'hui », la nostalgie, le gaming alternatif (mods, émulation, projets communautaires),
+        le cloud gaming (Luna, GeForce NOW, Xbox Cloud) en un clic et les chroniques de Noxius.</p></article>
+    <article><h3>Rapide</h3>
+      <p>Le moteur récent de Firefox, et rien d'autre qui tourne en permanence en arrière-plan. Pas de lecture automatique :
+        images et contenus de NoxHub se chargent seulement quand vous les regardez.</p></article>
+    <article><h3>Fiable</h3>
+      <p>Chaque mise à jour est vérifiée avant d'être installée. Si la nouvelle version ne démarre pas, NoxBrowser revient
+        seul à la précédente ; un retour arrière reste possible à tout moment. Vos sessions sont sauvegardées.</p></article>
+    <article><h3>Sécurisé</h3>
+      <p>Moteur Firefox suivi et mis à jour, mises à jour signées, protection contre le pistage de Firefox active.
+        NoxGuard vous prévient si une faille connue touche votre version.</p></article>
+    <article><h3>Sans publicité invasive</h3>
+      <p>NoxBrowser n'ajoute aucune publicité : pas de contenus ni de suggestions sponsorisés, pas de télémétrie,
+        pas d'études à distance. Vos bloqueurs de publicité Firefox préférés s'installent comme d'habitude.</p></article>
+    <article><h3>Basé sur Firefox</h3>
+      <p>Les binaires officiels de Mozilla (Firefox {{FIREFOX}}), signés et non modifiés, avec l'interface de Floorp.
+        Compatible avec les extensions Firefox, indépendant de Chromium.</p></article>
+    <article><h3>Personnalisable</h3>
+      <p>Fond, couleur d'accent, sections, raccourcis : NoxHub se règle en une fenêtre. Votre musique (Spotify, Deezer,
+        YouTube Music, Amazon Music) reste ouverte dans la barre latérale pendant que vous naviguez.</p></article>
+    <article><h3>Vos données vous suivent</h3>
+      <p>Importez favoris, historique et mots de passe depuis Chrome, Edge, Opera ou Firefox. Votre profil reste sur votre PC,
+        sans compte à créer.</p></article>
+  </div>
+</section>
+
+<section class="duo">
+  <figure><img src="img/chronique-800.webp" alt="Une chronique ouverte dans NoxHub" width="800" height="620" loading="lazy">
+    <figcaption>Les chroniques du joueur, avec un lien vers la publication originale.</figcaption></figure>
+  <figure><img src="img/ecosysteme-800.webp" alt="NoxHub et l'écosystème NoxLab" width="800" height="620" loading="lazy">
+    <figcaption>Les projets NoxLab, directement depuis NoxHub.</figcaption></figure>
+</section>
+
+<section id="installer" class="steps">
+  <h2>Installer</h2>
+  <ol>
+    <li><b>Téléchargez</b> <code>{{NOM_SETUP}}</code> avec le bouton ci-dessus.</li>
+    <li><b>Lancez-le.</b> Windows peut afficher « Windows a protégé votre ordinateur » : l'installateur n'a pas encore
+      de certificat de signature payant. Cliquez sur <i>Informations complémentaires</i>, puis <i>Exécuter quand même</i>.</li>
+    <li><b>Choisissez l'emplacement</b> (bouton <i>Parcourir…</i>) ou gardez celui proposé, et le raccourci sur le Bureau.
+      NoxBrowser s'installe pour votre compte Windows, sans droits administrateur, avec un raccourci dans le menu Démarrer.
+      Votre navigateur par défaut n'est pas modifié.</li>
+  </ol>
+  <p class="small">Désinstallation : Paramètres Windows → Applications installées. Vos données sont conservées par défaut.</p>
+</section>
+
+<section id="confiance" class="trust">
+  <h2>Sécurité et vie privée</h2>
+  <dl>
+    <dt>Empreinte SHA-256 de l'installateur {{VERSION}}</dt>
+    <dd><code class="hash">{{SHA256}}</code>
+      <span class="small">Vérification sous Windows : <code>Get-FileHash .\{{NOM_SETUP}}</code></span></dd>
+    <dt>Ce que NoxBrowser envoie</dt>
+    <dd>Aucune donnée personnelle, aucun compte, aucune statistique d'usage. NoxUpdate et NoxHub lisent des fichiers publics
+      signés ; l'hébergeur voit seulement l'adresse IP, comme pour n'importe quel site.</dd>
+    <dt>Code source</dt>
+    <dd>Licence Mozilla Public License 2.0 : le code de NoxBrowser est public sur <a href="{{URL_SOURCE}}">GitHub</a>.</dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p><b>NoxBrowser</b> est un projet indépendant de NoxLab, par Noxius.</p>
+  <p class="small">NoxBrowser n'est affilié ni à Mozilla ni à Floorp. « Firefox » est une marque de la Mozilla Foundation ;
+    « Floorp » est une marque de son développeur. Polices Archivo (SIL Open Font License).</p>
+</footer>
+</body>
+</html>

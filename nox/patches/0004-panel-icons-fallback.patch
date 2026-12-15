@@ -1,0 +1,102 @@
+diff --git a/browser-features/chrome/common/panel-sidebar/components/sidebar-panel-button.tsx b/browser-features/chrome/common/panel-sidebar/components/sidebar-panel-button.tsx
+index 86debf1..e2647fa 100644
+--- a/browser-features/chrome/common/panel-sidebar/components/sidebar-panel-button.tsx
++++ b/browser-features/chrome/common/panel-sidebar/components/sidebar-panel-button.tsx
+@@ -3,8 +3,8 @@
+  * License, v. 2.0. If a copy of the MPL was not distributed with this
+  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+ 
+-import { createResource, Suspense } from "solid-js";
+-import { getFaviconURLForPanel } from "../utils/favicon-getter";
++import { createEffect, createResource, onCleanup, Suspense } from "solid-js";
++import { DEFAULT_FAVICON, getFaviconURLForPanel } from "../utils/favicon-getter";
+ import type { CPanelSidebar } from "./panel-sidebar";
+ import {
+   isPanelSidebarVisible,
+@@ -22,10 +22,30 @@ export function PanelSidebarButton(props: {
+   ctx: CPanelSidebar;
+ }) {
+   const gPanelSidebar = props.ctx;
+-  const [faviconURL] = createResource(
++  // NoxBrowser: the icon is looked up again once the panel page has loaded (Firefox records the
++  // site's real icon at that moment), and a broken image falls back to the default icon.
++  const loadedURL = (): string | undefined => {
++    try {
++      const outer = document?.getElementById(`sidebar-panel-${props.panel.id}`) as
++        | (XULElement & { browsingContext?: { associatedWindow?: Window } })
++        | null;
++      const inner = (outer?.browsingContext?.associatedWindow as
++        | (Window & { floorpWebPanelContentBrowser?: { currentURI?: nsIURI } })
++        | undefined)?.floorpWebPanelContentBrowser;
++      return inner?.currentURI?.spec;
++    } catch {
++      return undefined;
++    }
++  };
++  const [faviconURL, { refetch }] = createResource(
+     () => props.panel,
+-    async () => await getFaviconURLForPanel(props.panel),
++    async () => await getFaviconURLForPanel(props.panel, loadedURL()),
+   );
++  createEffect(() => {
++    if (selectedPanelId() !== props.panel.id || props.panel.type !== "web") return;
++    const timers = [4000, 15000].map((ms) => setTimeout(() => refetch(), ms));
++    onCleanup(() => timers.forEach((t) => clearTimeout(t)));
++  });
+ 
+   const handleDragStart = (e: DragEvent) => {
+     e.dataTransfer?.setData("text/floorp-panel-id", props.panel.id);
+@@ -129,7 +149,15 @@ export function PanelSidebarButton(props: {
+         }}
+       >
+         <Suspense fallback={<div>I</div>}>
+-          <img src={faviconURL()} width="16" height="16" />
++          <img
++            src={faviconURL()}
++            width="16"
++            height="16"
++            onError={(e) => {
++              const img = e.currentTarget as HTMLImageElement;
++              if (img.src !== DEFAULT_FAVICON) img.src = DEFAULT_FAVICON;
++            }}
++          />
+         </Suspense>
+       </div>
+     </div>
+diff --git a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+index ad949f4..2d06bb5 100644
+--- a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
++++ b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+@@ -11,7 +11,8 @@ const { PlacesUtils } = ChromeUtils.importESModule(
+   "resource://gre/modules/PlacesUtils.sys.mjs",
+ );
+ 
+-const DEFAULT_FAVICON = "chrome://devtools/skin/images/globe.svg";
++// NoxBrowser: icon always present in a release build (DevTools may be absent or disabled).
++export const DEFAULT_FAVICON = "chrome://global/skin/icons/defaultFavicon.svg";
+ 
+ const gFavicons = PlacesUtils.favicons as {
+   getFaviconForPage: (
+@@ -19,7 +20,10 @@ const gFavicons = PlacesUtils.favicons as {
+   ) => Promise<{ uri: nsIURI }>;
+ };
+ 
+-export async function getFaviconURLForPanel(panel: Panel): Promise<string> {
++export async function getFaviconURLForPanel(
++  panel: Panel,
++  loadedURL?: string,
++): Promise<string> {
+   // NoxBrowser: a user-chosen icon (data: or chrome: URL) wins.
+   if (panel.icon) return panel.icon;
+   try {
+@@ -32,7 +36,9 @@ export async function getFaviconURLForPanel(panel: Panel): Promise<string> {
+     ) {
+       return getFallbackFavicon(panel);
+     }
+-    const faviconURL = await getFaviconFromPlaces(url);
++    // NoxBrowser: also the address actually loaded in the panel (after a redirect).
++    const faviconURL = await getFaviconFromPlaces(url) ??
++      (loadedURL?.startsWith("http") ? await getFaviconFromPlaces(loadedURL) : undefined);
+     return faviconURL ?? getFallbackFavicon(panel);
+   } catch {
+     // Swallow errors and fall back to default icon to avoid console noise

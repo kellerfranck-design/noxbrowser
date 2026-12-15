@@ -1,0 +1,6 @@
+/* SPDX-License-Identifier: MPL-2.0 — NoxBrowser : onglets protégés. Aucune animation. */
+
+/* Petit liseré sous l'onglet protégé (choix de l'utilisateur, site protégé ou conversation IA) */
+.tabbrowser-tab[nox-protected="true"] .tab-background {
+  box-shadow: inset 0 -2px 0 #F2C230;
+}

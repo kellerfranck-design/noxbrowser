@@ -1,0 +1,16 @@
+{
+ "format": 1,
+ "version": 1,
+ "date": "2026-12-10",
+ "chrome": "148.0.0.0",
+ "regles": [
+  {
+   "id": "amazon-luna",
+   "service": "Amazon Luna",
+   "hotes": ["luna.amazon.com", "luna.amazon.com.be", "luna.amazon.co.uk", "luna.amazon.de", "luna.amazon.fr", "luna.amazon.it", "luna.amazon.es", "luna.amazon.ca"],
+   "identification": "chrome",
+   "correctifs": ["cancelAndHoldAtTime"],
+   "raison": "Luna n'ouvre la diffusion dans le navigateur des jeux « direct build » que pour Chrome (Windows, macOS), Edge, Safari mobile et Chrome Android (isBrowserStreamingEnabledForDirectBuildLaunch) ; les autres navigateurs sont renvoyés vers la page « Prise en main ». Avec l'identification Chrome, Luna emprunte ses chemins Chrome : AudioParam.cancelAndHoldAtTime (réglage du micro), absent de Gecko, est donc fourni sur ces seules pages."
+  }
+ ]
+}

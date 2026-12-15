@@ -1,0 +1,42 @@
+diff --git a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+--- a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
++++ b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+@@ -26,6 +26,9 @@
+ ): Promise<string> {
+   // NoxBrowser: a user-chosen icon (data: or chrome: URL) wins.
+   if (panel.icon) return panel.icon;
++  // NoxBrowser (NB-05e): the AI services' own icons, bundled with the browser (no network, no generic globe).
++  const bundled = bundledIcon(panel);
++  if (bundled) return bundled;
+   try {
+     await globalThis.SessionStore.promiseInitialized;
+     const url = panel.url ?? "";
+@@ -43,6 +46,28 @@
+   } catch {
+     // Swallow errors and fall back to default icon to avoid console noise
+     return getFallbackFavicon(panel);
++  }
++}
++
++// NoxBrowser (NB-05e): icons of the default AI panels, copied from each service's own site
++// (noxbrowser/content/panel-icons in the NoxBrowser runtime). Matched on the host of the panel address.
++const NOX_PANEL_ICONS: Record<string, string> = {
++  "chatgpt.com": "chatgpt.svg",
++  "chat.openai.com": "chatgpt.svg",
++  "claude.ai": "claude.svg",
++  "gemini.google.com": "gemini.png",
++  "chat.mistral.ai": "lechat.png",
++  "www.perplexity.ai": "perplexity.png",
++  "perplexity.ai": "perplexity.png",
++};
++
++function bundledIcon(panel: Panel): string | undefined {
++  if (panel.type !== "web" || !panel.url) return undefined;
++  try {
++    const file = NOX_PANEL_ICONS[new URL(panel.url).hostname];
++    return file ? `chrome://noxbrowser/content/panel-icons/${file}` : undefined;
++  } catch {
++    return undefined;
+   }
+ }
+ 

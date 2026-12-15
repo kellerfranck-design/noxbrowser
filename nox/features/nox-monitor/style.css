@@ -1,0 +1,63 @@
+/* SPDX-License-Identifier: MPL-2.0 — NoxBrowser : moniteur de ressources. Aucune animation. */
+
+#nox-resources-button {
+  list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='context-fill'%3E%3Cpath d='M1 14h14v1.5H1zM2 9h2.5v4H2zm4.5-4H9v8H6.5zM11 2h2.5v11H11z'/%3E%3C/svg%3E");
+  -moz-context-properties: fill;
+}
+
+#nox-resources-view {
+  inline-size: 440px;
+}
+#nox-monitor-root {
+  padding: 6px 12px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+#nox-monitor-root h3 {
+  margin: 12px 0 6px;
+  font: 700 11px/1.2 "Archivo", system-ui, sans-serif;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #E0392B;
+}
+.nox-mon-note {
+  margin: 4px 0;
+  color: #8F8B83;
+}
+.nox-mon-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 10px;
+  padding: 5px 0;
+  border-block-end: 1px solid #2C2B28;
+}
+.nox-mon-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nox-mon-fig { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.nox-mon-detail { grid-column: 1 / -1; color: #8F8B83; }
+.nox-mon-row.nox-state-active .nox-mon-name::before,
+.nox-mon-row.nox-state-hidden .nox-mon-name::before,
+.nox-mon-row.nox-state-suspended .nox-mon-name::before {
+  content: "";
+  display: inline-block;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.nox-state-active .nox-mon-name::before { background: #E0392B; }
+.nox-state-hidden .nox-mon-name::before { background: #ECE7DC; }
+.nox-state-suspended .nox-mon-name::before { box-shadow: inset 0 0 0 1.5px #8F8B83; }
+.nox-state-unloaded .nox-mon-name { color: #8F8B83; }
+.nox-mon-total { margin-top: 10px; font-weight: 700; }
+.nox-mon-link {
+  margin-top: 6px;
+  padding: 4px 10px;
+  background: #2C2B28;
+  color: #ECE7DC;
+  border: 1px solid #4A4843;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.nox-mon-link:hover { border-color: #E0392B; }
+.nox-mon-primary { margin-inline-end: 6px; background: #E0392B; border-color: #E0392B; color: #0E0E0D; font-weight: 700; }

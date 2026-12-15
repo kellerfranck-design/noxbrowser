@@ -1,0 +1,30 @@
+diff --git a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+--- a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
++++ b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+@@ -72,7 +72,8 @@
+         Services.env.get("MOZ_DISABLE_NONLOCAL_CONNECTIONS") !== "1" &&
+         (panel.url?.startsWith("http://") || panel.url?.startsWith("https://"))
+       ) {
+-        return `https://www.google.com/s2/favicons?domain=${panel.url}&sz=32`;
++        // NoxBrowser: the site's own icon instead of Google's favicon service.
++        return `${new URL(panel.url).origin}/favicon.ico`;
+       }
+       return DEFAULT_FAVICON;
+   }
+diff --git a/browser-features/pages-newtab/src/components/TopSites/TopSiteTile.tsx b/browser-features/pages-newtab/src/components/TopSites/TopSiteTile.tsx
+--- a/browser-features/pages-newtab/src/components/TopSites/TopSiteTile.tsx
++++ b/browser-features/pages-newtab/src/components/TopSites/TopSiteTile.tsx
+@@ -32,11 +32,8 @@
+   const isPinnedSite = isPinned;
+   const faviconUrl = (site as TopSite).favicon ||
+     (site as TopSite).smallFavicon ||
+-    (allowRemoteFavicon
+-      ? `https://www.google.com/s2/favicons?domain=${
+-        new URL(site.url).hostname
+-      }&sz=64`
+-      : undefined);
++    // NoxBrowser: the site's own icon instead of Google's favicon service.
++    (allowRemoteFavicon ? `${new URL(site.url).origin}/favicon.ico` : undefined);
+ 
+   return (
+     <a

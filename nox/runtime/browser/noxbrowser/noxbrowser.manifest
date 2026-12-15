@@ -1,0 +1,5 @@
+content noxbrowser content/ contentaccessible=yes
+# Anciennes chaînes de marque (.properties/.dtd) : toujours celles du runtime NoxBrowser,
+# même si un paquet de langue est actif (même principe que Floorp en production).
+override chrome://branding/locale/brand.properties resource:///chrome/en-US/locale/branding/brand.properties
+override chrome://branding/locale/brand.dtd resource:///chrome/en-US/locale/branding/brand.dtd

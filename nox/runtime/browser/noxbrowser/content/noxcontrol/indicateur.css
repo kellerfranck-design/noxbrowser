@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MPL-2.0 — NB-07 : indicateur compact de consommation (barre d'outils). */
+#nox-conso-button .toolbarbutton-icon { display: none !important; }
+#nox-conso-button .toolbarbutton-text {
+  display: flex !important;
+  align-items: center;
+  min-height: 16px;
+  padding-inline: 6px !important;
+  font: 11px/1 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#nox-conso-button[nox-conso-haut] .toolbarbutton-text { color: #F2C230; }

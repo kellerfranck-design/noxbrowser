@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: MPL-2.0
+ * NoxGuard (NB-05e) : icône d'état de la barre d'outils et panneau unique.
+ * Couleurs : vert = protections opérationnelles, orange = protection partielle, rouge = problème critique. */
+
+#nox-guard-button {
+  list-style-image: url("chrome://noxbrowser/content/noxguard/shield.svg");
+  -moz-context-properties: fill, stroke;
+  fill: var(--toolbarbutton-icon-fill, currentColor);
+  stroke: transparent;
+}
+#nox-guard-button[nox-level="vert"] { fill: #8FC79A; stroke: rgba(143, 199, 154, .35); }
+#nox-guard-button[nox-level="orange"] { fill: #F2A93B; stroke: rgba(242, 169, 59, .4); }
+#nox-guard-button[nox-level="rouge"] { fill: #FF5A4A; stroke: #FF5A4A; }
+/* NB-11 : nouvelle version disponible : petite pastille (orange ; rouge si correctifs de sécurité) */
+#nox-guard-button[nox-maj] > .toolbarbutton-icon { background: radial-gradient(circle at 82% 18%, #F2A93B 0 3.2px, transparent 3.8px); }
+#nox-guard-button[nox-maj="securite"] > .toolbarbutton-icon { background: radial-gradient(circle at 82% 18%, #FF5A4A 0 3.2px, transparent 3.8px); }
+
+#nox-guard-view { --nox-g-paper: #ECE7DC; --nox-g-mute: #8F8B83; --nox-g-line: #2C2B28; }
+#nox-guard-view .nox-g-body { padding: 10px 14px 12px; width: 25em; max-width: 25em; color: var(--arrowpanel-color, var(--nox-g-paper)); font: menu; }
+#nox-guard-view .nox-g-head { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.1em; }
+#nox-guard-view .nox-g-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--nox-g-mute); }
+#nox-guard-view .nox-g-dot.vert { background: #8FC79A; }
+#nox-guard-view .nox-g-dot.orange { background: #F2A93B; }
+#nox-guard-view .nox-g-dot.rouge { background: #FF5A4A; }
+#nox-guard-view .nox-g-sub { color: var(--nox-g-mute); margin: 2px 0 10px 18px; font-size: .92em; }
+#nox-guard-view ul { list-style: none; margin: 0; padding: 0; }
+#nox-guard-view li { border-top: 1px solid var(--nox-g-line); padding: 8px 0 8px 12px; position: relative; }
+#nox-guard-view li::before { content: ""; position: absolute; left: 0; top: 13px; width: 6px; height: 6px; border-radius: 50%; background: var(--nox-g-mute); }
+#nox-guard-view li.rouge::before { background: #FF5A4A; }
+#nox-guard-view li.orange::before { background: #F2A93B; }
+#nox-guard-view li.ok::before { background: #8FC79A; }
+#nox-guard-view .nox-g-title { font-weight: 600; }
+#nox-guard-view .nox-g-text { color: var(--nox-g-mute); margin-top: 2px; line-height: 1.35; white-space: normal; }
+#nox-guard-view #nox-g-maintenance[data-etat="intervention"] { color: #e8a33d; }
+#nox-guard-view .nox-g-progress { margin-top: 6px; width: 100%; }
+#nox-guard-view .nox-g-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+#nox-guard-view .nox-g-foot { display: flex; gap: 6px; justify-content: flex-end; border-top: 1px solid var(--nox-g-line); padding-top: 10px; margin-top: 4px; }
+#nox-guard-view button {
+  appearance: none; font: inherit; color: var(--nox-g-paper); background: #2C2B28; border: 1px solid #4A4843;
+  border-radius: 4px; padding: 3px 10px; cursor: default;
+}
+#nox-guard-view button:hover { background: #4A4843; }
+#nox-guard-view button.primary { background: #9E2318; border-color: #E0392B; }
+#nox-guard-view button.primary:hover { background: #E0392B; }
+#nox-guard-view button:disabled { opacity: .5; }
+#nox-guard-view .nox-g-msg { color: var(--nox-g-mute); font-size: .9em; margin-top: 6px; min-height: 1.2em; }
+/* NB-06b : état du moteur à part, alertes groupées par nature */
+#nox-guard-view .nox-g-engine { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 8px; padding: 6px 8px; border-radius: 4px; background: rgba(255, 255, 255, .04); line-height: 1.35; }
+#nox-guard-view .nox-g-engine .nox-g-dot { margin-top: 4px; }
+#nox-guard-view li.nox-g-group { border-top: none; padding: 10px 0 2px; color: var(--nox-g-mute); font-size: .82em; text-transform: uppercase; letter-spacing: .06em; }
+#nox-guard-view li.nox-g-group::before { display: none; }
+/* NB-06f : carte « Mises à jour » mise à jour en direct, indicateur de recherche */
+#nox-guard-view .nox-g-update { margin: 0 0 8px; padding: 6px 8px; border-radius: 4px; background: rgba(255, 255, 255, .04); line-height: 1.35; }
+#nox-guard-view .nox-g-uline { display: flex; align-items: center; gap: 8px; }
+#nox-guard-view .nox-g-update .nox-g-progress { margin-top: 6px; }
+#nox-guard-view .nox-g-spinner { width: 10px; height: 10px; flex: none; border-radius: 50%; border: 2px solid var(--nox-g-mute); border-top-color: transparent; animation: nox-g-spin .8s linear infinite; }
+#nox-guard-view button .nox-g-spinner { display: inline-block; vertical-align: -1px; margin-inline-end: 6px; width: 8px; height: 8px; }
+@keyframes nox-g-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #nox-guard-view .nox-g-spinner { animation-duration: 2.4s; } }

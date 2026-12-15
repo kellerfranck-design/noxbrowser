@@ -1,0 +1,768 @@
+{
+  "format": 1,
+  "produit": "NoxHub",
+  "publie": "2026-12-14T16:00:58+01:00",
+  "une": [
+    {
+      "surtitre": "NoxLabel",
+      "titre": "Noxius",
+      "sousTitre": "Musique · Clips · Créations",
+      "texte": "Dernière sortie : « 6 minutes et 66 mesures », single, 4 décembre 2026.",
+      "image": "une-6m66.webp",
+      "lien": "https://www.youtube.com/watch?v=9CXoaYzX0VM",
+      "libelle": "Voir le clip"
+    },
+    {
+      "surtitre": "NoxLabel",
+      "titre": "IGNITION – Point Zéro",
+      "sousTitre": "Album · 6 avril 2026",
+      "texte": "Le premier album de Noxius.",
+      "image": "ignition.webp",
+      "lien": "https://open.spotify.com/album/5Q7xvC73CV5BecPrAY3uWH",
+      "libelle": "Écouter l'album"
+    },
+    {
+      "surtitre": "Coulisses",
+      "titre": "Anatomie d'une nuit blanche",
+      "sousTitre": "Comment naît un morceau",
+      "texte": "Le carnet, la session, les versions abandonnées.",
+      "image": "coulisses.webp",
+      "lien": "https://noxius-officiel.netlify.app/#coulisses",
+      "libelle": "Entrer dans les coulisses"
+    }
+  ],
+  "noxlabel": {
+    "sorties": [
+      {
+        "titre": "6 minutes et 66 mesures",
+        "type": "single",
+        "date": "4 décembre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/6-minute-et-66-mesures"
+      },
+      {
+        "titre": "Genèse d’un paradoxe",
+        "type": "single",
+        "date": "20 novembre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/gense-dun-paradoxe"
+      },
+      {
+        "titre": "En votre âme et conscience",
+        "type": "single",
+        "date": "6 novembre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/en-votre-me-et-conscience"
+      },
+      {
+        "titre": "Le Mur du temps",
+        "type": "single",
+        "date": "23 octobre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/le-mur-du-temps"
+      },
+      {
+        "titre": "La Canaille et la Manière",
+        "type": "single",
+        "date": "8 octobre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/la-canaille-et-la-manire"
+      },
+      {
+        "titre": "Mutinerie",
+        "type": "single",
+        "date": "25 septembre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/mutinerie"
+      },
+      {
+        "titre": "Petite Fleur",
+        "type": "single",
+        "date": "11 septembre 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/petite-fleur"
+      },
+      {
+        "titre": "Discordance",
+        "type": "single",
+        "date": "24 août 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/discordance"
+      },
+      {
+        "titre": "Hypocrite",
+        "type": "single",
+        "date": "10 août 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/hypocrite"
+      },
+      {
+        "titre": "Kérberos",
+        "type": "single",
+        "date": "27 juillet 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/krberos"
+      },
+      {
+        "titre": "Talonnade vers balistique",
+        "type": "single",
+        "date": "13 juillet 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/talonnade-vers-balistique"
+      },
+      {
+        "titre": "Vieux Loups",
+        "type": "single",
+        "date": "29 juin 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/vieux-loups"
+      },
+      {
+        "titre": "Les lacs gelés de l’Himalaya",
+        "type": "single",
+        "date": "15 juin 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/les-lacs-gels-de-lhimalaya"
+      },
+      {
+        "titre": "Bonheur & Ammoniac",
+        "type": "single",
+        "date": "1er juin 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/bonheur--ammoniac"
+      },
+      {
+        "titre": "9 Coups",
+        "type": "single",
+        "date": "18 mai 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/9-coups"
+      },
+      {
+        "titre": "Sous influence",
+        "type": "single",
+        "date": "4 mai 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/sous-influence"
+      },
+      {
+        "titre": "Hémorragie temporelle",
+        "type": "single",
+        "date": "20 avril 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/hmorragie-temporelle"
+      },
+      {
+        "titre": "IGNITION - Point Zéro",
+        "type": "album",
+        "date": "6 avril 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/ignition---point-zro"
+      },
+      {
+        "titre": "Le Théorème de mélodie",
+        "type": "single",
+        "date": "23 mars 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/le-thorme-de-mlodie"
+      },
+      {
+        "titre": "La Fracture",
+        "type": "single",
+        "date": "9 mars 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/la-fracture"
+      },
+      {
+        "titre": "Dystopie intérieure",
+        "type": "single",
+        "date": "23 février 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/dystopie-intrieure"
+      },
+      {
+        "titre": "Testament incomplet",
+        "type": "single",
+        "date": "9 février 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/testament-incomplet"
+      },
+      {
+        "titre": "El Diablo",
+        "type": "single",
+        "date": "26 janvier 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/el-diablo"
+      },
+      {
+        "titre": "Le Faussaire & le Geôlier",
+        "type": "single",
+        "date": "12 janvier 2026",
+        "lien": "https://distrokid.com/hyperfollow/noxius/le-faussaire--le-gelier"
+      },
+      {
+        "titre": "Du Rhum et du rap",
+        "type": "single",
+        "date": "29 décembre 2025",
+        "lien": "https://distrokid.com/hyperfollow/noxius/du-rhum-et-du-rap"
+      },
+      {
+        "titre": "Boucle de vie",
+        "type": "single",
+        "date": "15 décembre 2025",
+        "lien": "https://distrokid.com/hyperfollow/noxius/boucle-de-vie"
+      },
+      {
+        "titre": "Un coin de ma tête",
+        "type": "single",
+        "date": "3 novembre 2025",
+        "lien": "https://distrokid.com/hyperfollow/noxius/un-coin-de-ma-tte"
+      }
+    ],
+    "clips": [
+      {
+        "titre": "6 minutes et 66 mesures",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=9CXoaYzX0VM"
+      },
+      {
+        "titre": "Genèse d’un paradoxe",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=uELeA0XA-g0"
+      },
+      {
+        "titre": "En votre âme et conscience",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=j_lfU2pBJpg"
+      },
+      {
+        "titre": "Le Mur du temps",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=-kYP3OfD5iw"
+      },
+      {
+        "titre": "La Canaille et la Manière",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=ouyDiIvUnVU"
+      },
+      {
+        "titre": "Mutinerie (Du rhum et du rap 2)",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=P-BSR9pYlZI"
+      },
+      {
+        "titre": "Petite Fleur",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=lsVP72GiYfA"
+      },
+      {
+        "titre": "Discordance",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=8sYl-to3ki8"
+      },
+      {
+        "titre": "Hypocrite",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=Ujsmb_deEw4"
+      },
+      {
+        "titre": "Kérberos",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=I-biyEk_Y2U"
+      },
+      {
+        "titre": "Talonnade vers balistique",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=EdGY8dzYIXU"
+      },
+      {
+        "titre": "Vieux Loups",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=usimnfaR4dA"
+      },
+      {
+        "titre": "Les lacs gelés de l’Himalaya",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=nxfd4Zq5zS0"
+      },
+      {
+        "titre": "Bonheur & Ammoniac",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=AuX3fQKktY0"
+      },
+      {
+        "titre": "9 Coups",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=XOusvF-EseI"
+      },
+      {
+        "titre": "Sous influence",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=zyKZK-Rcn4M"
+      },
+      {
+        "titre": "Hémorragie temporelle",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=84uATWhR--Y"
+      },
+      {
+        "titre": "Point Zéro",
+        "type": "instrumental officiel",
+        "lien": "https://www.youtube.com/watch?v=Y4xG2zQ0aO8"
+      },
+      {
+        "titre": "Le Théorème de mélodie",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=Lb1tbTRGyIs"
+      },
+      {
+        "titre": "La Fracture",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=a0GvGEHZlaM"
+      },
+      {
+        "titre": "Dystopie intérieure",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=hKODqvZelhw"
+      },
+      {
+        "titre": "Testament incomplet",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=Tf_Mh-QLCC0"
+      },
+      {
+        "titre": "El Diablo",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=GkgAmJKT53k"
+      },
+      {
+        "titre": "Le Faussaire et le Geôlier",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=abQP11WQJDQ"
+      },
+      {
+        "titre": "Du Rhum et du rap",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=Um6i127jbNc"
+      },
+      {
+        "titre": "Boucle de vie",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=VT0CRQtnd7s"
+      },
+      {
+        "titre": "Révélation",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=M0uj5yE5g9E"
+      },
+      {
+        "titre": "Terra Nostra",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=51kldS-N1ts"
+      },
+      {
+        "titre": "Un coin de ma tête",
+        "type": "clip officiel",
+        "lien": "https://www.youtube.com/watch?v=7Ri4rAje_q4"
+      }
+    ],
+    "creations": [
+      {
+        "titre": "Fragments d’imaginaire",
+        "texte": "Visions et personnages échappés des clips.",
+        "lien": "https://noxius-officiel.netlify.app/#fragments"
+      },
+      {
+        "titre": "Coulisses",
+        "texte": "Le carnet, la session, les versions abandonnées.",
+        "lien": "https://noxius-officiel.netlify.app/#coulisses"
+      },
+      {
+        "titre": "Nox Beats",
+        "texte": "Instrumentales exclusives, chacune vendue une seule fois.",
+        "lien": "https://noxius-officiel.netlify.app/#noxbeats"
+      }
+    ],
+    "annonces": [
+      {
+        "titre": "Nouveau titre – Noxius",
+        "etat": "Travail en cours"
+      }
+    ],
+    "liens": [
+      {
+        "titre": "Site officiel",
+        "lien": "https://noxius-officiel.netlify.app/"
+      }
+    ]
+  },
+  "labo": [
+    {
+      "nom": "NoxPanel",
+      "categorie": "Logiciel",
+      "disponibilite": "Disponible",
+      "etat": "En développement",
+      "texte": "Transforme une tablette Android en panneau de contrôle tactile pour Windows. Gratuit, léger, sans publicité ni abonnement.",
+      "lien": "https://nox-panel.netlify.app/",
+      "source": "https://nox-panel.netlify.app/",
+      "avant": true
+    },
+    {
+      "nom": "IPTV Cinema Hub",
+      "categorie": "Logiciel",
+      "disponibilite": "Disponible",
+      "texte": "Lecteur IPTV et médiathèque pour Windows : Xtream Codes et M3U, TV en direct, guide des programmes, bibliothèque locale, Chromecast. Version 1.0.15.",
+      "lien": "https://iptv-cinema-hub.netlify.app/",
+      "source": "https://iptv-cinema-hub.netlify.app/download.html",
+      "avant": true
+    },
+    {
+      "nom": "NoxEngine",
+      "categorie": "Logiciel",
+      "etat": "En développement",
+      "texte": "Le moteur de jeux vidéo NoxLab.",
+      "avant": true
+    },
+    {
+      "nom": "NoxBrowser",
+      "categorie": "Logiciel",
+      "etat": "En développement",
+      "texte": "Le navigateur NoxLab : sécurité, cloud gaming, double barre latérale. Version Alpha.",
+      "avant": true
+    },
+    {
+      "nom": "Dossiers Classifiés X-IA",
+      "categorie": "Site Internet",
+      "disponibilite": "Disponible",
+      "texte": "Nox Observatory : les archives de l'inexpliqué, dossier après dossier, chaque source précisée.",
+      "lien": "https://nox-observatory.netlify.app/",
+      "source": "https://nox-observatory.netlify.app/"
+    },
+    {
+      "nom": "Les Chroniques de Vaelys Soufrelune",
+      "categorie": "Site Internet",
+      "disponibilite": "Disponible",
+      "texte": "Roman illustré et narré, création de fan non officielle dans l'univers de World of Warcraft.",
+      "lien": "https://chroniques-de-vaelys.netlify.app/",
+      "source": "https://chroniques-de-vaelys.netlify.app/"
+    },
+    {
+      "nom": "Ordo Sanctus",
+      "categorie": "Site Internet",
+      "disponibilite": "Disponible",
+      "texte": "Guilde francophone Dune: Awakening, fidèle à la Maison Atréides : exploration, construction et aventure sans pression.",
+      "lien": "https://ordo-sanctus.netlify.app/",
+      "source": "https://ordo-sanctus.netlify.app/"
+    },
+    {
+      "nom": "Site officiel Noxius",
+      "categorie": "Site Internet",
+      "disponibilite": "Disponible",
+      "texte": "Musique, clips, écrits, coulisses et Nox Beats.",
+      "lien": "https://noxius-officiel.netlify.app/",
+      "source": "https://noxius-officiel.netlify.app/"
+    },
+    {
+      "nom": "NoxBrain",
+      "categorie": "Recherche",
+      "texte": "Recherches NoxLab en intelligence artificielle."
+    },
+    {
+      "nom": "NoxDiag",
+      "categorie": "Outil",
+      "texte": "Diagnostic du PC."
+    },
+    {
+      "nom": "Outils PC NoxLab",
+      "categorie": "Outil",
+      "texte": "Diagnostic, sauvegarde et réparation du PC."
+    },
+    {
+      "nom": "Outil de recherche d'emploi",
+      "categorie": "Outil",
+      "texte": "Aide à la recherche d'emploi et au suivi des candidatures."
+    }
+  ],
+  "bientot": [
+    {
+      "titre": "Nouveau titre – Noxius",
+      "type": "musique",
+      "etat": "Travail en cours"
+    },
+    {
+      "titre": "NoxEngine – Prototype AER",
+      "type": "jeu",
+      "etat": "En développement"
+    }
+  ],
+  "gaming": {
+    "calendrier": [
+      {
+        "titre": "Metro 2039",
+        "type": "FPS · survie",
+        "texte": "Le retour dans le métro de Moscou, par 4A Games et Deep Silver. PC, PS5, Xbox Series.",
+        "date": "4 février 2027",
+        "etat": "Bientôt disponible",
+        "expire": "2027-02-04",
+        "source": "https://www.gamespress.com/en-US/METRO-2039-LAUNCHES-FEBRUARY-4th-2027"
+      },
+      {
+        "titre": "Fable",
+        "type": "RPG",
+        "texte": "Le retour d'Albion par Playground Games. PC (Steam, Xbox PC), Xbox Series, Game Pass.",
+        "date": "23 février 2027",
+        "etat": "Bientôt disponible",
+        "expire": "2027-02-23",
+        "source": "https://www.xbox.com/en-GB/games/fable"
+      }
+    ],
+    "aSuivre": [],
+    "une": [
+      {
+        "surtitre": "Game Awards 2026",
+        "titre": "The Witcher 4 : Ciri face à la Conjonction des Sphères",
+        "sousTitre": "CD Projekt Red a dévoilé le 11 décembre la bande-annonce « World on the Brink ». Ciri y choisit la voie de sorceleuse. Date de sortie : à déterminer.",
+        "lien": "https://www.thewitcher.com/us/en/news/52209/the-witcher-4-world-on-the-brink-the-game-awards-2026-cinematic-trailer",
+        "libelle": "Voir la bande-annonce",
+        "image": "https://public.cdn.cdpr.app/common/news/c21a94dd9625efe5104ded0fbb516f52_q90_1920x1080.jpeg",
+        "source": "https://store.steampowered.com/app/5660540/"
+      },
+      {
+        "surtitre": "Remake",
+        "titre": "BioShock revient, entièrement réimaginé",
+        "sousTitre": "2K annonce un BioShock refait de zéro par Certain Affinity et Lightkeeper. Sortie prévue en 2028 sur PC.",
+        "lien": "https://store.steampowered.com/app/4029400/",
+        "libelle": "Voir sur Steam",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4029400/0cf6c046d0484f1648dfcc2a05edef9ddcaff213/ss_0cf6c046d0484f1648dfcc2a05edef9ddcaff213.1920x1080.jpg?t=1797026376",
+        "source": "https://store.steampowered.com/app/4029400/"
+      },
+      {
+        "surtitre": "MMORPG",
+        "titre": "World of Warcraft: Forever ouvre ses premiers raids",
+        "sousTitre": "Lancé le 5 novembre 2026, le WoW permanent de Blizzard ouvre Onyxia's Lair, Hyjal Summit et Barrow Deeps depuis le 9 décembre.",
+        "lien": "https://news.blizzard.com/fr-fr/article/24315280",
+        "libelle": "Guide de démarrage officiel",
+        "image": "https://bnetcmsus-a.akamaihd.net/cms/blog_header/zo/ZOY5AGE9BF3C1793064955466.png",
+        "source": "https://warcraft.wiki.gg/wiki/WoW_Forever"
+      }
+    ],
+    "categories": {
+      "moinsCher": {
+        "image": "gaming.webp",
+        "texte": "Promotions, jeux gratuits et bons plans"
+      },
+      "nostalgie": {
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/70/header.jpg",
+        "texte": "Redécouvrir nos classiques sur PC et machines modernes"
+      },
+      "alternatif": {
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg",
+        "texte": "Mods, émulation et projets communautaires"
+      }
+    },
+    "hier": [
+      {
+        "titre": "BioShock sur Steam",
+        "texte": "L'original de 2007 est toujours disponible ; la version réimaginée par 2K est prévue pour 2028.",
+        "lien": "https://store.steampowered.com/app/4029400/",
+        "source": "https://store.steampowered.com/app/4029400/",
+        "avant": {
+          "titre": "BioShock (2007)",
+          "texte": "2K Boston et 2K Australia",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/7670/header.jpg"
+        },
+        "apres": {
+          "titre": "BioShock réimaginé (2028)",
+          "texte": "Certain Affinity et Lightkeeper",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4029400/2927f0fa5a7a94999fb6244afd47a1a2ea3bca39/header.jpg?t=1797026376"
+        }
+      },
+      {
+        "titre": "Black Mesa sur Steam",
+        "texte": "Le Half-Life original reconstruit sur un moteur plus récent par une équipe de fans, avec l'accord de Valve.",
+        "lien": "https://store.steampowered.com/app/362890/Black_Mesa/",
+        "source": "https://store.steampowered.com/app/70/HalfLife/",
+        "avant": {
+          "titre": "Half-Life (1998)",
+          "texte": "Le jeu original de Valve",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/70/header.jpg"
+        },
+        "apres": {
+          "titre": "Black Mesa (2020)",
+          "texte": "Remake complet, Xen redessiné",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/362890/header.jpg"
+        }
+      },
+      {
+        "titre": "Quake sur Steam",
+        "texte": "L'édition améliorée de Nightdive Studios inclut le jeu original et ses extensions.",
+        "lien": "https://store.steampowered.com/app/2310/Quake/",
+        "source": "https://store.steampowered.com/app/2310/Quake/",
+        "avant": {
+          "titre": "Quake (1996)",
+          "texte": "Le classique d'id Software"
+        },
+        "apres": {
+          "titre": "Quake (Enhanced)",
+          "texte": "Édition améliorée de Nightdive Studios",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2310/header.jpg"
+        }
+      },
+      {
+        "titre": "Age of Empires II: Definitive Edition sur Steam",
+        "texte": "Le jeu de stratégie de 1999 remasterisé, avec de nouvelles campagnes et civilisations.",
+        "lien": "https://store.steampowered.com/app/813780/",
+        "source": "https://store.steampowered.com/app/813780/",
+        "avant": {
+          "titre": "Age of Empires II (1999)",
+          "texte": "La version originale"
+        },
+        "apres": {
+          "titre": "Definitive Edition (2019)",
+          "texte": "Remaster sorti le 14 novembre 2019",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg"
+        }
+      }
+    ],
+    "boutiques": [
+      {
+        "titre": "Steam",
+        "texte": "Soldes saisonnières, promotions quotidiennes et week-ends gratuits.",
+        "lien": "https://store.steampowered.com/specials",
+        "icone": "steam"
+      },
+      {
+        "titre": "GOG",
+        "texte": "Jeux sans DRM, nombreux classiques remis en état pour les PC actuels.",
+        "lien": "https://www.gog.com/fr/games?priceRange=0,0&discounted=true",
+        "icone": "gog"
+      },
+      {
+        "titre": "Epic Games Store",
+        "texte": "Des jeux offerts chaque semaine.",
+        "lien": "https://store.epicgames.com/fr/free-games",
+        "icone": "epicgames"
+      },
+      {
+        "titre": "Humble Bundle",
+        "texte": "Lots de jeux à prix libre, une partie reversée à des associations.",
+        "lien": "https://www.humblebundle.com/games",
+        "icone": "humble"
+      },
+      {
+        "titre": "itch.io",
+        "texte": "Jeux indépendants, souvent gratuits ou à prix libre.",
+        "lien": "https://itch.io/games/free",
+        "icone": "itch"
+      }
+    ],
+    "nostalgie": [
+      {
+        "titre": "Half-Life",
+        "type": "Valve · 1998",
+        "texte": "Le jeu original, toujours vendu sur Steam.",
+        "lien": "https://store.steampowered.com/app/70/HalfLife/",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/70/header.jpg"
+      },
+      {
+        "titre": "Quake (Enhanced)",
+        "type": "id Software · Nightdive Studios",
+        "texte": "Le classique de 1996 dans une édition améliorée.",
+        "lien": "https://store.steampowered.com/app/2310/Quake/",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2310/header.jpg"
+      },
+      {
+        "titre": "Age of Empires II: Definitive Edition",
+        "type": "Remaster · 2019",
+        "texte": "La stratégie de 1999 remise au goût du jour.",
+        "lien": "https://store.steampowered.com/app/813780/",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/813780/header.jpg"
+      }
+    ],
+    "alternatif": [
+      {
+        "titre": "Ship of Harkinian 9.3.2",
+        "type": "Portage PC · 7 décembre 2026",
+        "texte": "Portage PC d'Ocarina of Time issu de la décompilation du jeu. Nécessite votre propre copie du jeu original (non fournie).",
+        "lien": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.2",
+        "source": "https://github.com/HarbourMasters/Shipwright"
+      },
+      {
+        "titre": "Zelda 64: Recompiled",
+        "type": "Recompilation · v1.2.2",
+        "texte": "Majora's Mask recompilé nativement pour PC, avec améliorations graphiques et mods. Nécessite votre propre copie du jeu.",
+        "lien": "https://github.com/Zelda64Recomp/Zelda64Recomp",
+        "source": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2"
+      },
+      {
+        "titre": "OpenMW 0.51",
+        "type": "Moteur libre · juin 2026",
+        "texte": "Moteur libre qui fait tourner Morrowind sur les systèmes actuels, avec de nombreuses améliorations. Nécessite le jeu original.",
+        "lien": "https://openmw.org/",
+        "source": "https://github.com/OpenMW/openmw/releases/tag/openmw-0.51.0"
+      },
+      {
+        "titre": "RPCS3",
+        "type": "Émulation · PlayStation 3",
+        "texte": "Émulateur libre de la PlayStation 3, mis à jour en continu. À utiliser avec vos propres jeux et le micrologiciel officiel.",
+        "lien": "https://rpcs3.net/",
+        "source": "https://github.com/RPCS3/rpcs3-binaries-win/releases"
+      }
+    ]
+  },
+  "reseaux": [
+    {
+      "titre": "Site officiel Noxius",
+      "icone": "site",
+      "lien": "https://noxius-officiel.netlify.app/"
+    },
+    {
+      "titre": "YouTube — Noxius",
+      "icone": "youtube",
+      "lien": "https://www.youtube.com/@Noxius-by-Nox-Lab"
+    },
+    {
+      "titre": "Spotify — Noxius",
+      "icone": "spotify",
+      "lien": "https://open.spotify.com/artist/2XRV9WeaLXjHMiLIYgOjwT"
+    },
+    {
+      "titre": "Apple Music — Noxius",
+      "icone": "applemusic",
+      "lien": "https://music.apple.com/us/artist/noxius/1867865945"
+    },
+    {
+      "titre": "Amazon Music — Noxius",
+      "icone": "amazonmusic",
+      "lien": "https://music.amazon.com/artists/B001JTSS1Y/noxius"
+    },
+    {
+      "titre": "YouTube Music — Noxius",
+      "icone": "youtubemusic",
+      "lien": "https://music.youtube.com/channel/UCZCSNbrDB3_n01MK0lOtNCQ"
+    },
+    {
+      "titre": "Instagram — Noxius",
+      "icone": "instagram",
+      "lien": "https://www.instagram.com/noxius.nxl/"
+    },
+    {
+      "titre": "TikTok — Nox-Label",
+      "icone": "tiktok",
+      "lien": "https://www.tiktok.com/@nxl.nox.label"
+    },
+    {
+      "titre": "Facebook — page Nox-Label",
+      "icone": "facebook",
+      "lien": "https://www.facebook.com/profile.php?id=61579730016687"
+    },
+    {
+      "titre": "Facebook — groupe Nox-Label",
+      "icone": "facebook",
+      "groupe": "groupe",
+      "lien": "https://www.facebook.com/groups/842871264813544"
+    },
+    {
+      "titre": "Gumroad — boutique NoxLab",
+      "icone": "gumroad",
+      "lien": "https://noxlab.gumroad.com/"
+    }
+  ],
+  "chroniques": [
+    {
+      "titre": "Les projets en cours chez NoxGaming",
+      "resume": "En ce moment, je travaille sur deux projets qui avancent en coulisses.",
+      "article": "En ce moment, je travaille sur deux projets qui avancent en coulisses.\n\nLe premier, c’est la traduction audio française de Final Fantasy Resonance. Avec l’aide de ChatGPT, je travaille à trouver des voix qui collent à l’univers et à l’ambiance du jeu. L’idée est de proposer une adaptation audio qui puisse s’intégrer naturellement à l’expérience.\n\nEn parallèle, je développe NoxBrowser, mon propre navigateur. Je veux en faire un outil simple, léger et pratique au quotidien, avec une vraie identité, sans le surcharger de fonctions inutiles. Le projet évolue petit à petit, au fil des idées et des essais.\n\nDeux projets très différents, mais une même envie : expérimenter, créer et donner vie à des idées. Je vous partagerai la suite quand il y aura du nouveau à vous montrer.",
+      "date": "14 décembre 2026",
+      "image": "voix.webp",
+      "lien": "https://www.facebook.com/groups/1268169468769171/permalink/1341139941472123/",
+      "auteur": "Noxius"
+    },
+    {
+      "titre": "Larian Studios : une présentation qui donne envie",
+      "resume": "Je ne regarde presque jamais les vidéos de présentation des jeux. C’est même plutôt rare. Mais, par hasard, je suis tombé sur celle de Larian Studios sur Twitch… et j’ai accroché.",
+      "article": "Je ne regarde presque jamais les vidéos de présentation des jeux. C’est même plutôt rare. Mais, par hasard, je suis tombé sur celle de Larian Studios sur Twitch… et j’ai accroché.\n\nAprès Baldur’s Gate 3, j’attends forcément beaucoup du prochain Divinity. On a déjà pu découvrir quelques images et de courtes séquences du jeu, avec notamment des créatures en action. La présentation de Larian ne dévoile pas tout, mais elle donne envie de suivre le projet de près. Ce qui me plaît, c’est aussi leur manière de raconter les choses et de mettre leur univers en scène. Ils savent intriguer sans tout montrer.\n\nJe suis fier qu’un petit pays comme la Belgique ait vu naître un studio capable de créer des jeux d’une telle envergure. Mais mon intérêt pour Larian ne s’arrête pas à cette fierté belge : le studio travaille à l’international, avec des équipes réparties dans plusieurs pays. Ce qui m’impressionne surtout, c’est le talent réuni autour de leurs projets, leur ambition et cette identité qu’on retrouve dans leurs jeux.\n\nAprès Baldur’s Gate 3, les attentes sont élevées. Pour l’instant, il reste encore beaucoup à découvrir sur Divinity, et c’est justement ce qui rend l’attente intéressante. En tout cas, Larian a déjà réussi à éveiller ma curiosité. J’ai hâte d’en voir davantage.\n\nEt au passage : Lady Gaga dans The Witcher 4, vous en pensez quoi ?",
+      "date": "14 décembre 2026",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
+      "lien": "https://www.facebook.com/groups/1268169468769171/permalink/1341118528140931/",
+      "auteur": "Noxius"
+    }
+  ]
+}

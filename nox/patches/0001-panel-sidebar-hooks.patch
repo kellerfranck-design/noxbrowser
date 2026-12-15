@@ -1,0 +1,50 @@
+diff --git a/browser-features/chrome/common/panel-sidebar/components/panel-sidebar.tsx b/browser-features/chrome/common/panel-sidebar/components/panel-sidebar.tsx
+index a9852c1..d894069 100644
+--- a/browser-features/chrome/common/panel-sidebar/components/panel-sidebar.tsx
++++ b/browser-features/chrome/common/panel-sidebar/components/panel-sidebar.tsx
+@@ -269,7 +269,8 @@ export class CPanelSidebar {
+     setPanelSidebarData((prev) => prev.filter((p) => p.id !== panelId));
+   }
+ 
+-  public unloadPanel(panelId: string) {
++  /** keepSelection: unload a hidden panel without closing the visible one. */
++  public unloadPanel(panelId: string, keepSelection = false) {
+     // Cleanup Solid root for this panel if present
+     const dispose = this.panelDisposers.get(panelId);
+     if (dispose) {
+@@ -286,7 +287,7 @@ export class CPanelSidebar {
+       browser.remove();
+     }
+ 
+-    setSelectedPanelId(null);
++    if (!keepSelection) setSelectedPanelId(null);
+   }
+ 
+   public mutePanel(panelId: string) {
+diff --git a/browser-features/chrome/common/panel-sidebar/index.ts b/browser-features/chrome/common/panel-sidebar/index.ts
+index 2eb59c9..83b2eff 100644
+--- a/browser-features/chrome/common/panel-sidebar/index.ts
++++ b/browser-features/chrome/common/panel-sidebar/index.ts
+@@ -37,6 +37,9 @@ export default class PanelSidebar extends NoraComponentBase {
+     });
+ 
+     const ctx = new CPanelSidebar();
++    // NoxBrowser: per-panel policies (nox-sidebar) drive this controller.
++    (globalThis as unknown as { gNoxPanelSidebar?: CPanelSidebar })
++      .gNoxPanelSidebar = ctx;
+     new PanelSidebarElem(ctx);
+     new SidebarContextMenuElem(ctx);
+     PanelSidebarAddModal.getInstance();
+diff --git a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+index 6df444b..9cb486d 100644
+--- a/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
++++ b/browser-features/chrome/common/panel-sidebar/utils/favicon-getter.ts
+@@ -20,6 +20,8 @@ const gFavicons = PlacesUtils.favicons as {
+ };
+ 
+ export async function getFaviconURLForPanel(panel: Panel): Promise<string> {
++  // NoxBrowser: a user-chosen icon (data: or chrome: URL) wins.
++  if (panel.icon) return panel.icon;
+   try {
+     await globalThis.SessionStore.promiseInitialized;
+     const url = panel.url ?? "";

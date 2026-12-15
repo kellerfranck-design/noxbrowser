@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src chrome:; font-src chrome:; img-src chrome: data:; script-src chrome:; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>NoxControl</title>
+  <link rel="icon" href="chrome://noxbrowser/content/icons/noxbrowser-32.png">
+  <link rel="stylesheet" href="noxcontrol.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>NoxControl</h1>
+      <p class="tag">Ressources du navigateur · mesures de Firefox et de Windows, relevées toutes les <span id="tag-interval">4</span> s tant que cette page est visible</p>
+    </div>
+    <div class="summary" id="summary" aria-live="off"></div>
+  </header>
+
+  <main>
+    <section id="consommation">
+      <div class="section-head"><h2>Consommation en temps réel</h2><span class="hint" id="conso-hint"></span></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="ind-enabled"> Indicateur compact dans la barre d'outils (CPU, mémoire, GPU de NoxBrowser ; clic : cette page)</label>
+        <span class="hint">Relevé toutes les <span id="conso-interval">4</span> s seulement quand l'indicateur ou cette page est visible ; rien n'est mesuré sinon.</span>
+      </div>
+      <table class="grid conso" id="conso">
+        <thead><tr><th>Mesure</th><th>NoxBrowser <small>(tous ses processus)</small></th><th>PC entier <small>(tous les programmes, NoxBrowser compris)</small></th><th>Source</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="graphs">
+        <figure><figcaption>CPU et GPU, 15 dernières minutes <span class="key nav">NoxBrowser CPU</span><span class="key pc">PC CPU</span><span class="key gnav">NoxBrowser GPU</span><span class="key gpc">PC GPU</span></figcaption><svg id="graph-pct" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="Historique CPU et GPU"></svg></figure>
+        <figure><figcaption>Mémoire de NoxBrowser, 15 dernières minutes <span class="hint" id="graph-mem-scale"></span></figcaption><svg id="graph-mem" viewBox="0 0 600 100" preserveAspectRatio="none" role="img" aria-label="Historique de la mémoire"></svg></figure>
+      </div>
+      <h3>Panneaux IA et Messenger <span class="hint">(processus qui les hébergent ; un processus partagé n'est compté qu'une fois)</span></h3>
+      <table class="grid" id="conso-parts">
+        <thead><tr><th>Pages</th><th>Ouvertes</th><th>Processus</th><th>Mémoire</th><th>CPU</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>Comparaison selon l'activité <span class="hint" id="cmp-hint"></span></h3>
+      <table class="grid" id="conso-cmp">
+        <thead><tr><th>Situation</th><th>Durée mesurée</th><th>CPU NoxBrowser <small>moy. · max</small></th><th>Mémoire NoxBrowser <small>moy. · max</small></th><th>GPU NoxBrowser <small>moy. · max</small></th><th>CPU PC <small>moy.</small></th><th>GPU PC <small>moy.</small></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>Historique des pics <span class="hint" id="pics-hint"></span></h3>
+      <ol class="events" id="conso-pics"></ol>
+      <div class="row"><button id="pics-clear" type="button" class="danger">Effacer l'historique des pics et la comparaison</button></div>
+      <p class="hint" id="conso-cout"></p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Profil de fonctionnement</h2><span class="hint">Les protections d'un onglet et la politique d'un panneau restent prioritaires.</span></div>
+      <div class="profiles" id="profiles" role="radiogroup" aria-label="Profil de fonctionnement"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Onglets</h2><span class="hint" id="tabs-hint"></span></div>
+      <table class="grid" id="tabs">
+        <thead><tr><th>Onglet</th><th>État</th><th>Processus hôte <small>(mémoire · CPU)</small></th><th>Réseau <small>(depuis l'ouverture)</small></th><th>Protections</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Panneaux IA et barre latérale</h2><span class="hint">Politique réglable par panneau (clic droit sur l'icône du panneau).</span></div>
+      <table class="grid" id="panels">
+        <thead><tr><th>Panneau</th><th>État</th><th>Processus hôte <small>(mémoire · CPU)</small></th><th>Réseau <small>(depuis l'ouverture)</small></th><th>Politique</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Processus les plus gourmands</h2><span class="hint">Un processus peut héberger plusieurs pages : ses chiffres ne sont pas ceux d'une page seule.</span></div>
+      <table class="grid" id="procs">
+        <thead><tr><th>Processus</th><th>Mémoire</th><th>CPU</th><th>Pages hébergées</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="hint">Détail complet : <button id="open-processes" type="button">about:processes</button></p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Sites protégés</h2><span class="hint">Jamais déchargés automatiquement. « exemple.com » couvre aussi ses sous-domaines.</span></div>
+      <div class="lists">
+        <label>Vos sites protégés (un par ligne)<textarea id="protected-sites" rows="6" spellcheck="false"></textarea></label>
+        <label>Conversations IA (un par ligne)<textarea id="ai-hosts" rows="6" spellcheck="false"></textarea></label>
+      </div>
+      <button id="save-lists" type="button">Enregistrer</button> <span class="hint" id="lists-status"></span>
+    </section>
+
+    <section id="protections">
+      <div class="section-head"><h2>Protections et mises à jour</h2><span class="hint" id="guard-engine"></span></div>
+      <ul class="alerts" id="guard-alerts"></ul>
+      <table class="grid">
+        <thead><tr><th>Listes de protection (Safe Browsing)</th><th>État</th><th>Dernière mise à jour réussie</th><th>Détail</th></tr></thead>
+        <tbody id="guard-lists"></tbody>
+      </table>
+      <p class="hint" id="guard-switches"></p>
+      <div class="row">
+        <button id="guard-lists-update" type="button">Mettre à jour les listes</button>
+        <span class="hint" id="guard-lists-status"></span>
+      </div>
+      <div class="row">
+        <span>Failles connues du moteur :</span> <b id="guard-update-verdict">…</b>
+        <span class="hint" id="guard-update-detail"></span>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="guard-update-enabled"> Vérifier chaque jour (bulletins de sécurité et versions de Firefox publiés par Mozilla)</label>
+        <button id="guard-check" type="button">Vérifier maintenant</button>
+        <span class="hint" id="guard-check-status"></span>
+      </div>
+      <div class="row">
+        <span>NoxUpdate :</span> <b id="nu-state">…</b> <span class="hint" id="nu-detail"></span>
+      </div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="nu-enabled"> Rechercher les mises à jour de NoxBrowser automatiquement</label>
+        <button id="nu-check" type="button">Rechercher</button>
+        <button id="nu-download" type="button" hidden>Télécharger</button>
+        <button id="nu-install" type="button" class="primary" hidden>Installer et redémarrer</button>
+        <span class="hint" id="nu-status"></span>
+      </div>
+      <details>
+        <summary class="hint">Clé Safe Browsing personnelle (facultatif)</summary>
+        <p class="hint">La clé Google intégrée au moteur Mozilla est réservée à Firefox : NoxBrowser ne l'utilise pas. Vous pouvez créer votre propre clé gratuite (projet Google Cloud à votre nom, API « Safe Browsing », usage personnel non commercial) : procédure pas à pas et test de la clé sur la page <a href="chrome://noxbrowser/content/noxguard/google.html" target="_blank">Protection Google</a>, ou saisie directe ici. Elle reste dans ce profil, n'est jamais affichée ni journalisée, et sert uniquement aux adresses Safe Browsing de Firefox. Prise en compte au prochain démarrage.</p>
+        <div class="row">
+          <input id="guard-key" type="password" autocomplete="off" spellcheck="false" placeholder="clé (AIza…)" size="44">
+          <button id="guard-key-save" type="button">Enregistrer</button>
+          <button id="guard-key-clear" type="button">Retirer</button>
+          <span class="hint" id="guard-key-status"></span>
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>NoxWatch <small>expérimental</small></h2><span class="hint" id="watch-status"></span></div>
+      <p class="hint">Journal local des anomalies du navigateur (plantages de processus, blocages, CPU ou mémoire anormaux, arrêts inattendus). Rien n'est envoyé. Ces données ne permettent pas de diagnostiquer le matériel.</p>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="watch-enabled"> Surveillance active</label>
+        <button id="watch-refresh" type="button">Actualiser</button>
+        <button id="watch-folder" type="button">Ouvrir le dossier</button>
+        <button id="watch-clear" type="button" class="danger">Effacer le journal</button>
+        <button id="open-noxsession" type="button">Sauvegardes et récupération (NoxSession)</button>
+      </div>
+      <ol class="events" id="events"></ol>
+    </section>
+  </main>
+
+  <script src="noxcontrol.js"></script>
+</body>
+</html>

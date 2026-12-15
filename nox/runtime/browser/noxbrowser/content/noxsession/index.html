@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src chrome:; font-src chrome:; img-src chrome: data:; script-src chrome:; form-action 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>NoxSession</title>
+  <link rel="icon" href="chrome://noxbrowser/content/icons/noxbrowser-32.png">
+  <link rel="stylesheet" href="chrome://noxbrowser/content/noxcontrol/noxcontrol.css">
+  <link rel="stylesheet" href="noxsession.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>NoxSession</h1>
+      <p class="tag">Sauvegardes de session et récupération · tout reste sur cet ordinateur</p>
+    </div>
+    <div class="summary" id="summary"></div>
+  </header>
+
+  <main>
+    <section id="incident-section" hidden>
+      <div class="section-head"><h2>Dernier incident</h2><span class="hint" id="incident-when"></span></div>
+      <div class="incident">
+        <p class="incident-title" id="incident-title"></p>
+        <ul class="clues" id="incident-clues"></ul>
+        <p class="hint">Ces indices viennent du navigateur et des journaux de Windows. Ils ne permettent pas de diagnostiquer le matériel.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Récupération rapide</h2><span class="hint">Chaque restauration enregistre d'abord l'état actuel (« avant restauration »).</span></div>
+      <div class="row">
+        <button id="restore-latest" type="button" class="primary">Restaurer la dernière sauvegarde valide</button>
+        <label class="check"><input type="checkbox" id="opt-load"> Charger les onglets tout de suite</label>
+        <span class="hint" id="quick-status" aria-live="polite"></span>
+      </div>
+      <p class="hint">Sans « charger tout de suite », les onglets restaurés ne se chargent qu'à leur ouverture : un onglet problématique ne peut pas bloquer la récupération. Les onglets s'ouvrent dans de nouvelles fenêtres, à leur position et taille d'origine.</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Sauvegardes</h2><span class="hint" id="gens-hint"></span></div>
+      <div class="row">
+        <input type="text" id="checkpoint-label" placeholder="Nom du point de sauvegarde (facultatif)" maxlength="120">
+        <button id="checkpoint" type="button">Créer un point de sauvegarde</button>
+        <button id="import" type="button">Importer…</button>
+        <button id="verify" type="button">Vérifier toutes les sauvegardes</button>
+        <span class="hint" id="gens-status" aria-live="polite"></span>
+      </div>
+      <table class="grid" id="gens">
+        <thead><tr><th>Date</th><th>Type</th><th>Contenu</th><th>Taille</th><th>Vérification</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="detail" hidden>
+      <div class="section-head"><h2>Contenu de la sauvegarde</h2><span class="hint" id="detail-hint"></span></div>
+      <div class="row">
+        <button id="sel-all" type="button">Tout cocher</button>
+        <button id="sel-none" type="button">Tout décocher</button>
+        <button id="restore-sel" type="button" class="primary">Restaurer les onglets cochés</button>
+        <button id="restore-panels" type="button">Rouvrir les conversations des panneaux</button>
+        <button id="restore-config" type="button">Restaurer la configuration NoxBrowser</button>
+        <button id="export" type="button">Exporter…</button>
+        <label class="check"><input type="checkbox" id="opt-forms"> Inclure les brouillons de formulaires dans l'export</label>
+        <span class="hint" id="detail-status" aria-live="polite"></span>
+      </div>
+      <div id="tree"></div>
+      <div id="panels-list"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Diagnostic</h2><span class="hint">Fichier Markdown lisible par une personne ou une IA. Rien n'est envoyé.</span></div>
+      <div class="row">
+        <label class="check"><input type="checkbox" id="opt-anon" checked> Anonymiser (sites remplacés par « site-N »)</label>
+        <button id="diag" type="button">Exporter un diagnostic…</button>
+        <span class="hint" id="diag-status" aria-live="polite"></span>
+      </div>
+      <ol class="events" id="incidents"></ol>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Réglages</h2><span class="hint" id="cost"></span></div>
+      <div class="settings">
+        <label>Sauvegarde automatique toutes les <input type="number" id="s-intervalMinutes" min="1" max="240"> min <small>si la session a changé</small></label>
+        <label>Sauvegardes automatiques gardées <input type="number" id="s-keepAuto" min="2" max="200"></label>
+        <label>Pendant au plus <input type="number" id="s-keepDays" min="1" max="365"> jours</label>
+        <label>Points manuels et imports gardés <input type="number" id="s-keepManual" min="1" max="200"></label>
+        <label>Espace disque maximal <input type="number" id="s-maxTotalMB" min="5" max="2048"> Mo</label>
+        <label class="check"><input type="checkbox" id="s-resumePanels"> Rouvrir la dernière conversation de chaque panneau IA</label>
+        <label class="check"><input type="checkbox" id="s-safeRestore"> Reprise prudente après un incident</label>
+      </div>
+      <button id="save-settings" type="button">Enregistrer</button> <span class="hint" id="settings-status" aria-live="polite"></span>
+      <p class="hint">Les sauvegardes excluent la navigation privée, le conteneur privé, les cookies, le stockage de session des pages, et les champs de formulaire ressemblant à un mot de passe, un code ou des données bancaires. Firefox conserve en plus sa propre session (4 fichiers) : NoxSession ne la remplace pas.</p>
+    </section>
+
+    <section>
+      <div class="section-head"><h2>Confidentialité des formulaires</h2><span class="hint" id="strict-state"></span></div>
+      <p>Firefox enregistre dans sa propre session le contenu des champs de formulaire des onglets ouverts, pour les restaurer après une fermeture ou un plantage. Il exclut les champs de mot de passe et les numéros de carte d'un seul tenant, mais <strong>pas</strong> une carte découpée en plusieurs champs ou séparée par des points, un IBAN, un code reçu par SMS sans indication, ni un mot de passe tapé dans un champ texte (mesuré, voir le rapport NB-05). Aucun filtre ne peut reconnaître à coup sûr toutes les données sensibles.</p>
+      <label class="check"><input type="checkbox" id="strict-forms"> Confidentialité stricte : ne conserver <strong>aucun</strong> contenu de formulaire (Firefox et NoxSession)</label>
+      <p class="hint">Activée, elle efface aussi les contenus déjà enregistrés. En contrepartie, les brouillons (messages, commentaires…) ne sont plus restaurés après une fermeture ou un incident, et un onglet fermé qui contenait un formulaire ne peut plus être rouvert. Les onglets, l'historique et les sessions restent sauvegardés.</p>
+      <span class="hint" id="strict-status" aria-live="polite"></span>
+    </section>
+  </main>
+
+  <script src="noxsession.js"></script>
+</body>
+</html>

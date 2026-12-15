@@ -1,0 +1,4 @@
+# Netlify : page de téléchargement de NoxBrowser (dossier site/, aucune construction)
+[build]
+  publish = "site"
+  command = ""

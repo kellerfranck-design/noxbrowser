@@ -1,0 +1,38 @@
+{
+  "description": "NB-05c : textes de l'interface Floorp réécrits pour NoxBrowser, en français et en anglais (les deux langues livrées). Appliqué par nox/tools/rename_i18n.py après le renommage Floorp -> NoxBrowser. Clé = chemin de la chaîne dans le fichier JSON (fichiers i18n/<langue>/*.json et browser-features/pages-*/src/lib/i18n/locales/<langue>.json).",
+  "why": "Ces chaînes parlent de « Firefox » pour désigner le navigateur lui-même (réglages, barre latérale native, comportement par défaut) ou décrivent Floorp (développé au Japon, par Ablaze) : faux ou trompeur dans NoxBrowser. Les mentions vraies et nécessaires sont gardées (version de Firefox, format d'extension Firefox, compte Mozilla, licences, crédits).",
+  "fallback": {
+    "replace": "Firefox",
+    "by": "NoxBrowser",
+    "languages": ["fr", "en"],
+    "keepKeysMatching": "about\\.|protonfix|firefoxLayout|accounts\\.|compatibilityWarning|ipProtection\\.terms|ipProtection\\.scope\\.fullDisclosure|workspaces\\.sync|featuresPage\\.pwa|trademark|licen[cs]e|copyright|credit|repository|noraneko|whatsNew|releaseNotes|setupV5\\.pages\\[5\\]|support\\.description"
+  },
+  "keys": {
+    "firefoxSidebar.edgeToggle": {"fr": "Ouvrir ou épingler la barre latérale native", "en": "Open or pin the built-in sidebar"},
+    "firefoxSidebar.resize": {"fr": "Redimensionner la barre latérale native", "en": "Resize the built-in sidebar"},
+    "chromeWebStore.error.compatibilityNote": {"fr": "Cette extension peut ne pas être compatible avec NoxBrowser.", "en": "This extension may not be compatible with NoxBrowser."},
+    "commandPalette.categories.floorp": {"fr": "NoxBrowser", "en": "NoxBrowser"},
+    "sidebar.firefoxSettings": {"fr": "Paramètres généraux", "en": "General settings"},
+    "sidebar.aboutNoraneko": {"fr": "À propos de l'interface Floorp", "en": "About the Floorp interface"},
+    "settings.disableFloorpStartDescription": {"fr": "Lorsqu'il est activé, l'accueil NoxBrowser est remplacé par le nouvel onglet classique (about:newtab).", "en": "When enabled, the NoxBrowser start page is replaced by the classic new tab (about:newtab)."},
+    "settings.firefoxLayout": {"fr": "Utiliser l'ancienne mise en page classique", "en": "Use the former classic layout"},
+    "design.tab.openDefault": {"fr": "Comportement par défaut", "en": "Default behaviour"},
+    "aboutDialog.community.title": {"fr": "Projets d'origine (sources)", "en": "Upstream projects (source code)"},
+    "aboutDialog.help.support": {"fr": "Documentation de Floorp", "en": "Floorp documentation"},
+    "aboutDialog.links.help": {"fr": "Assistance Firefox (Mozilla)", "en": "Firefox support (Mozilla)"},
+    "aboutDialog.links.releaseNotes": {"fr": "Notes de version de Floorp", "en": "Floorp release notes"},
+    "aboutDialog.sponsor.title": {"fr": "Soutenir Floorp, l'interface de NoxBrowser", "en": "Support Floorp, NoxBrowser's interface"},
+    "aboutDialog.sponsor.button": {"fr": "Devenir sponsor de Floorp", "en": "Sponsor Floorp"},
+    "about.browserVersion":{"fr": "Moteur : Firefox {{firefoxVersion}} (Mozilla) | interface Floorp", "en": "Engine: Firefox {{firefoxVersion}} (Mozilla) | Floorp interface"},
+    "about.copyright": {"fr": "Moteur Firefox © Mozilla. Interface Floorp © 2024 Floorp Projects. NoxBrowser © 2026 NoxLab.", "en": "Firefox engine © Mozilla. Floorp interface © 2024 Floorp Projects. NoxBrowser © 2026 NoxLab."},
+    "about.browserDescription":{"fr": "{{productName}} est le navigateur de NoxLab. Il est construit sur Firefox (moteur, binaires officiels de Mozilla) et sur l'interface de Floorp, deux logiciels libres (licence publique Mozilla 2.0).", "en": "{{productName}} is NoxLab's browser. It is built on Firefox (engine, official Mozilla binaries) and on the Floorp interface, two open-source projects (Mozilla Public License 2.0)."},
+    "panelSidebar.firefoxTitle": {"fr": "Barre latérale native", "en": "Built-in sidebar"},
+    "panelSidebar.firefoxDescription": {"fr": "Configurez la barre latérale native pour les favoris, l'historique et les extensions.", "en": "Configure the built-in sidebar for bookmarks, history and extensions."},
+    "panelSidebar.enableDescription": {"fr": "La barre latérale des panneaux est distincte de la barre latérale native et ne l'affecte pas.", "en": "The panel sidebar is separate from the built-in sidebar and does not affect it."},
+    "progressiveWebApp.containerDescription": {"fr": "Choisissez dans quel conteneur cette application s'ouvre. Les conteneurs isolent les cookies et les données des sites.", "en": "Choose which container this app opens in. Containers isolate site cookies and data."},
+    "contextMenu.source.firefox": {"fr": "Navigateur", "en": "Browser"},
+    "hubPage.features.accessible": {"fr": "Accessible depuis about:hub ou les paramètres généraux", "en": "Available from about:hub or the general settings"},
+    "setupV5.openPreferences": {"fr": "Ouvrir les paramètres généraux", "en": "Open the general settings"},
+    "setupV5.pages[4].hint": {"fr": "Vous pourrez les modifier plus tard dans NoxBrowser Hub ou dans les paramètres généraux.", "en": "You can change them later in NoxBrowser Hub or in the general settings."}
+  }
+}
