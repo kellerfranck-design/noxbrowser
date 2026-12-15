@@ -697,6 +697,8 @@ function fillSettings() {
   $$('input[name="mode"]', d).forEach((r) => { r.checked = r.value === L.mode; });
   const { fond, accent } = look();
   $$('input[name="fond"]', d).forEach((r) => { r.checked = r.value === fond; });
+  const fav = String(Services.prefs.getIntPref("noxbrowser.layout.bookmarksBarSize", 0));
+  $$('input[name="favoris"]', d).forEach((r) => { r.checked = r.value === fav; });
   IOUtils.exists(FOND_FILE()).then((x) => { $("#set-fond-info").textContent = x ? "Image personnelle enregistrée dans ce profil." : ""; });
   const acc = $("#set-accents");
   acc.textContent = "";
@@ -752,6 +754,10 @@ function fillSettings() {
 }
 $("#settings-open").addEventListener("click", () => { fillSettings(); $("#settings").showModal(); });
 $$('#settings input[name="mode"]').forEach((r) => r.addEventListener("change", () => { L.mode = r.value; saveLayout(); }));
+// 0.8.5 : taille de la barre de favoris (appliquée par NoxLayout dans toutes les fenêtres)
+$$('#settings input[name="favoris"]').forEach((r) => r.addEventListener("change", () => {
+  Services.prefs.setIntPref("noxbrowser.layout.bookmarksBarSize", Number(r.value));
+}));
 $$('#settings input[name="fond"]').forEach((r) => r.addEventListener("change", async () => {
   if (r.value === "perso" && !(await IOUtils.exists(FOND_FILE()))) { $("#set-fond-fichier").click(); return; }
   Services.prefs.setStringPref("noxbrowser.noxhub.fond", r.value);

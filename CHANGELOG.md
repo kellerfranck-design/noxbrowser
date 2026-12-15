@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.8.5 Alpha — 15 décembre 2026 (barre de favoris agrandissable)
+
+- **Taille de la barre de favoris** : « Personnaliser NoxHub » → « Barre de favoris » : Normale, Grande ou Très
+  grande. Le texte et les icônes des favoris grossissent dans toutes les fenêtres, sans toucher au reste de
+  l'interface (confort de lecture). Réglage enregistré dans le profil.
+
 ## 0.8.4 Alpha — 15 décembre 2026 (sécurité : Firefox 162.0.1 ; bouclier NoxGuard)
 
 - **Sécurité : moteur Firefox 162.0.1** (binaires officiels de Mozilla), qui corrige la faille de gravité élevée

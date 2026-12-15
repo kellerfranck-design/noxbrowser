@@ -1,8 +1,8 @@
 {
   "name": "NoxBrowser",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "channel": "alpha",
-  "displayVersion": "0.8.4 Alpha",
+  "displayVersion": "0.8.5 Alpha",
   "vendor": "NoxLab",
   "remotingName": "noxbrowser",
   "profileDir": "NoxLab\\NoxBrowser",
