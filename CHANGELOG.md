@@ -1,5 +1,17 @@
 # Journal des versions
 
+## 0.8.4 Alpha — 15 décembre 2026 (sécurité : Firefox 162.0.1 ; bouclier NoxGuard)
+
+- **Sécurité : moteur Firefox 162.0.1** (binaires officiels de Mozilla), qui corrige la faille de gravité élevée
+  MFSA 2026-142 présente dans Firefox 162.0.
+- **Bouclier vert sur une installation neuve** : la protection Google contre les faux sites (Safe Browsing), qui
+  demande une clé personnelle, est facultative. Non configurée, elle ne rend plus le bouclier orange ; elle reste
+  signalée dans le panneau NoxGuard (« Protection Google à configurer (facultatif) », avec le bouton de configuration)
+  et sur NoxHub. L'orange et le rouge restent réservés aux vrais problèmes (faille connue, listes en retard ou en
+  échec, protections désactivées).
+- **Page de téléchargement** : procédure simplifiée pour ajouter la protection Google ; l'empreinte de
+  l'installateur est expliquée (vérification facultative, rien à saisir).
+
 ## 0.8.3 Alpha — 15 décembre 2026 (une seule barre latérale)
 
 - **Une seule barre latérale** : la barre de NoxBrowser (panneaux web, à gauche). La barre latérale de Firefox

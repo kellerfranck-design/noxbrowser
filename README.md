@@ -5,7 +5,7 @@ pour Windows 10 et 11 (64 bits).
 
 - Télécharger : https://noxbrowser.netlify.app
 - Versions et notes de mise à jour : https://github.com/kellerfranck-design/noxbrowser/releases
-- Version actuelle : 0.8.3 Alpha, moteur Firefox 162.0 (binaires officiels de
+- Version actuelle : 0.8.4 Alpha, moteur Firefox 162.0.1 (binaires officiels de
   Mozilla) et interface Floorp 12.21.5.
 
 NoxBrowser est un projet indépendant de NoxLab. Il n'est affilié ni à Mozilla ni à Floorp. « Firefox » est une marque

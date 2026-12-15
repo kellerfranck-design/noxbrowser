@@ -13,11 +13,11 @@
   },
   "engine": {
     "name": "Firefox",
-    "version": "162.0",
-    "buildID": "20261202184225",
-    "source": "https://archive.mozilla.org/pub/firefox/releases/162.0/",
-    "installerSha256": "d39a510cb4c0053ff75619cd7ef2a26e6eb7cea7f3b0ba1dcc441d2002431990",
-    "langpackFrSha256": "799313a99c29d926e62d09f87be2d58e11a7881e688fe5abf40ae8622c0d3e06",
+    "version": "162.0.1",
+    "buildID": "20261214154921",
+    "source": "https://archive.mozilla.org/pub/firefox/releases/162.0.1/",
+    "installerSha256": "bddeb1a597f3019cb8229393c81b87e9e912f1a9b1ddd2989468ba7ed46bb4a9",
+    "langpackFrSha256": "bfe4a8ae39bbe0206753cd2c9b65af91a39edbb0e1fcec4d11ddf19b1d11d978",
     "gpgKey": "14F26682D0916CDD81E37B6D61B7B526D98F0353",
     "note": "Binaires officiels signés par Mozilla Corporation, vérifiés par scripts/package/prepare_firefox.py (GPG, SHA256SUMS, Authenticode)."
   },

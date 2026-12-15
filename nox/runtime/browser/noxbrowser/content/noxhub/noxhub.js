@@ -791,6 +791,8 @@ loadAll();
     const a = document.getElementById("guard");
     const points = lv.alertes.filter((x) => x.niveau !== "info").map((x) => x.titre);
     a.className = "guard " + lv.niveau;
+    // 0.8.4 : la protection Google facultative non configurée ne change pas la couleur, mais reste signalée
+    if (!points.length && lv.alertes.some((x) => x.id === "google-sb")) points.push("protection Google facultative non configurée");
     a.textContent = "NoxGuard : " + lv.titre + (points.length ? " — " + points.join(", ") : "");
     a.hidden = false;
   } catch (e) {

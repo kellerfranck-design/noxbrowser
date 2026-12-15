@@ -19,7 +19,7 @@
 
 <main>
 <section class="hero">
-  <p class="tag">Version 0.8.3 Alpha · 15 décembre 2026</p>
+  <p class="tag">Version 0.8.4 Alpha · 15 décembre 2026</p>
   <h1>La passion du jeu.<br><em>La liberté du Web.</em></h1>
   <p class="lead">Le navigateur pensé pour les joueurs. Basé sur Firefox, sans publicité invasive, il vous accueille
     avec l'actualité du jeu vidéo, les bons plans du moment et vos classiques.</p>
@@ -28,7 +28,7 @@
     <li>Basé sur Firefox</li><li>Personnalisable</li><li>Pensé pour les joueurs</li>
   </ul>
   <div class="cta">
-    <a class="btn" href="https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.3/NoxBrowser-0.8.3-setup.exe" id="telecharger">
+    <a class="btn" href="https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.4/NoxBrowser-0.8.4-setup.exe" id="telecharger">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
       Télécharger NoxBrowser
     </a>
@@ -64,7 +64,7 @@
       <p>NoxBrowser n'ajoute aucune publicité : pas de contenus ni de suggestions sponsorisés, pas de télémétrie,
         pas d'études à distance. Vos bloqueurs de publicité Firefox préférés s'installent comme d'habitude.</p></article>
     <article><h3>Basé sur Firefox</h3>
-      <p>Les binaires officiels de Mozilla (Firefox 162.0), signés et non modifiés, avec l'interface de Floorp.
+      <p>Les binaires officiels de Mozilla (Firefox 162.0.1), signés et non modifiés, avec l'interface de Floorp.
         Compatible avec les extensions Firefox, indépendant de Chromium.</p></article>
     <article><h3>Personnalisable</h3>
       <p>Fond, couleur d'accent, sections, raccourcis : NoxHub se règle en une fenêtre. Votre musique (Spotify, Deezer,
@@ -85,7 +85,7 @@
 <section id="installer" class="steps">
   <h2>Installer</h2>
   <ol>
-    <li><b>Téléchargez</b> <code>NoxBrowser-0.8.3-setup.exe</code> avec le bouton ci-dessus.</li>
+    <li><b>Téléchargez</b> <code>NoxBrowser-0.8.4-setup.exe</code> avec le bouton ci-dessus.</li>
     <li><b>Lancez-le.</b> Windows peut afficher « Windows a protégé votre ordinateur » : l'installateur n'a pas encore
       de certificat de signature payant. Cliquez sur <i>Informations complémentaires</i>, puis <i>Exécuter quand même</i>.</li>
     <li><b>Choisissez l'emplacement</b> (bouton <i>Parcourir…</i>) ou gardez celui proposé, et le raccourci sur le Bureau.
@@ -95,12 +95,39 @@
   <p class="small">Désinstallation : Paramètres Windows → Applications installées. Vos données sont conservées par défaut.</p>
 </section>
 
+<section id="google" class="steps">
+  <h2>Facultatif : la protection Google contre les faux sites</h2>
+  <p>Firefox, Chrome et Safari avertissent par une page rouge avant d'ouvrir un faux site (fausse banque, faux
+    PayPal ou faux Steam qui cherche à voler vos identifiants) ou un site qui diffuse des virus. Cette liste de
+    Google (« Safe Browsing ») demande une clé d'accès : celle de Firefox est réservée à Mozilla, NoxBrowser ne
+    l'utilise pas. Vous pouvez créer la vôtre, gratuitement, en 5 minutes avec un compte Google.
+    Sans elle, NoxBrowser reste protégé (listes de Mozilla, isolation des sites, HTTPS, extensions signées,
+    Windows Defender) : seul cet avertissement manque.</p>
+  <ol>
+    <li><b>Créez un projet</b> sur <a href="https://console.cloud.google.com/projectcreate">Google Cloud</a>
+      (connectez-vous avec votre compte Google). Nom : par exemple <i>NoxBrowser</i>. Gratuit, aucune carte bancaire
+      n'est demandée.</li>
+    <li><b>Activez l'API</b> <a href="https://console.cloud.google.com/apis/library/safebrowsing.googleapis.com">Safe Browsing</a> :
+      bouton <i>Activer</i>.</li>
+    <li><b>Créez la clé</b> dans <a href="https://console.cloud.google.com/apis/credentials">Identifiants</a> :
+      <i>Créer des identifiants</i> → <i>Clé API</i>. Copiez la clé affichée (elle commence par <code>AIza</code>).</li>
+    <li><b>Collez-la dans NoxBrowser</b> : cliquez sur le bouclier NoxGuard (en haut à droite) →
+      <i>Configurer la protection Google…</i>, collez la clé, puis <i>Tester</i> et <i>Enregistrer et redémarrer</i>.</li>
+  </ol>
+  <p class="small">La clé est personnelle : ne la partagez pas. Elle reste sur votre PC, n'est jamais affichée ni
+    envoyée à NoxLab. Usage personnel et non commercial, selon les
+    <a href="https://developers.google.com/safe-browsing/terms">conditions de Google</a>. La page de NoxBrowser propose
+    aussi de restreindre la clé à cette seule API (recommandé).</p>
+</section>
+
 <section id="confiance" class="trust">
   <h2>Sécurité et vie privée</h2>
   <dl>
-    <dt>Empreinte SHA-256 de l'installateur 0.8.3</dt>
-    <dd><code class="hash">e337888c692042987817f16513eea9a74820f07b0c92a21f407a00fb4a8e6859</code>
-      <span class="small">Vérification sous Windows : <code>Get-FileHash .\NoxBrowser-0.8.3-setup.exe</code></span></dd>
+    <dt>Empreinte de l'installateur 0.8.4 (vérification facultative, rien à saisir)</dt>
+    <dd><code class="hash">c0604c36ae9412bbc613d99b9aed5ac61950a6e67772de11bae5d345065bafa2</code>
+      <span class="small">Ce code n'est pas une clé : c'est l'empreinte SHA-256 du fichier. Pour vérifier que votre
+        téléchargement est bien l'original, tapez dans PowerShell <code>Get-FileHash .\NoxBrowser-0.8.4-setup.exe</code> : le code
+        affiché doit être identique. Les mises à jour, elles, sont vérifiées automatiquement par NoxBrowser.</span></dd>
     <dt>Ce que NoxBrowser envoie</dt>
     <dd>Aucune donnée personnelle, aucun compte, aucune statistique d'usage. NoxUpdate et NoxHub lisent des fichiers publics
       signés ; l'hébergeur voit seulement l'adresse IP, comme pour n'importe quel site.</dd>

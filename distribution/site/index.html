@@ -95,12 +95,39 @@
   <p class="small">Désinstallation : Paramètres Windows → Applications installées. Vos données sont conservées par défaut.</p>
 </section>
 
+<section id="google" class="steps">
+  <h2>Facultatif : la protection Google contre les faux sites</h2>
+  <p>Firefox, Chrome et Safari avertissent par une page rouge avant d'ouvrir un faux site (fausse banque, faux
+    PayPal ou faux Steam qui cherche à voler vos identifiants) ou un site qui diffuse des virus. Cette liste de
+    Google (« Safe Browsing ») demande une clé d'accès : celle de Firefox est réservée à Mozilla, NoxBrowser ne
+    l'utilise pas. Vous pouvez créer la vôtre, gratuitement, en 5 minutes avec un compte Google.
+    Sans elle, NoxBrowser reste protégé (listes de Mozilla, isolation des sites, HTTPS, extensions signées,
+    Windows Defender) : seul cet avertissement manque.</p>
+  <ol>
+    <li><b>Créez un projet</b> sur <a href="https://console.cloud.google.com/projectcreate">Google Cloud</a>
+      (connectez-vous avec votre compte Google). Nom : par exemple <i>NoxBrowser</i>. Gratuit, aucune carte bancaire
+      n'est demandée.</li>
+    <li><b>Activez l'API</b> <a href="https://console.cloud.google.com/apis/library/safebrowsing.googleapis.com">Safe Browsing</a> :
+      bouton <i>Activer</i>.</li>
+    <li><b>Créez la clé</b> dans <a href="https://console.cloud.google.com/apis/credentials">Identifiants</a> :
+      <i>Créer des identifiants</i> → <i>Clé API</i>. Copiez la clé affichée (elle commence par <code>AIza</code>).</li>
+    <li><b>Collez-la dans NoxBrowser</b> : cliquez sur le bouclier NoxGuard (en haut à droite) →
+      <i>Configurer la protection Google…</i>, collez la clé, puis <i>Tester</i> et <i>Enregistrer et redémarrer</i>.</li>
+  </ol>
+  <p class="small">La clé est personnelle : ne la partagez pas. Elle reste sur votre PC, n'est jamais affichée ni
+    envoyée à NoxLab. Usage personnel et non commercial, selon les
+    <a href="https://developers.google.com/safe-browsing/terms">conditions de Google</a>. La page de NoxBrowser propose
+    aussi de restreindre la clé à cette seule API (recommandé).</p>
+</section>
+
 <section id="confiance" class="trust">
   <h2>Sécurité et vie privée</h2>
   <dl>
-    <dt>Empreinte SHA-256 de l'installateur {{VERSION}}</dt>
+    <dt>Empreinte de l'installateur {{VERSION}} (vérification facultative, rien à saisir)</dt>
     <dd><code class="hash">{{SHA256}}</code>
-      <span class="small">Vérification sous Windows : <code>Get-FileHash .\{{NOM_SETUP}}</code></span></dd>
+      <span class="small">Ce code n'est pas une clé : c'est l'empreinte SHA-256 du fichier. Pour vérifier que votre
+        téléchargement est bien l'original, tapez dans PowerShell <code>Get-FileHash .\{{NOM_SETUP}}</code> : le code
+        affiché doit être identique. Les mises à jour, elles, sont vérifiées automatiquement par NoxBrowser.</span></dd>
     <dt>Ce que NoxBrowser envoie</dt>
     <dd>Aucune donnée personnelle, aucun compte, aucune statistique d'usage. NoxUpdate et NoxHub lisent des fichiers publics
       signés ; l'hébergeur voit seulement l'adresse IP, comme pour n'importe quel site.</dd>

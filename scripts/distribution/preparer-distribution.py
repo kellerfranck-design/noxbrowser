@@ -220,7 +220,8 @@ def preparer(a):
     # Manifeste signé (clé protégée de Windows) avec l'adresse de l'installateur dans les versions GitHub
     sortie = os.path.join(ROOT, "_dist", f"canal-{CFG['canal']}" + ("-test" if test else ""))
     run([sys.executable, "-I", "-X", "utf8", os.path.join(ROOT, "scripts", "package", "noxupdate_publish.py"),
-         "--depot", sortie, "--paquet-url", paquet_url, "--exiger-cle-protegee"], capture=True)
+         "--depot", sortie, "--paquet-url", paquet_url, "--exiger-cle-protegee"] + (["--securite"] if a.securite else []),
+        capture=True)
     canal = os.path.join(dest, "canal", CFG["canal"])
     os.makedirs(canal, exist_ok=True)
     for f in ("noxupdate.json", "noxupdate.json.sig"):
@@ -295,7 +296,7 @@ def deployer_page(dest):
     if not npx or not CFG.get("netlifySite"):
         print("page : Netlify non configuré sur ce PC, page non déployée")
         return
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         run([npx, "-y", "netlify-cli", "deploy", "--prod", "--dir", os.path.join(dest, "site"),
              "--site", CFG["netlifySite"], "--message", f"NoxBrowser {REL['displayVersion']}"], cwd=tmp)
 
@@ -304,6 +305,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--contenu", action="store_true", help="contenu NoxHub seulement")
     ap.add_argument("--publier", action="store_true", help="mettre en ligne (accord explicite de l'utilisateur)")
+    ap.add_argument("--securite", action="store_true", help="version qui corrige une faille (alerte rouge dans NoxUpdate)")
     ap.add_argument("--test-base", default="", help="essai local : adresse http://127.0.0.1:PORT qui servira l'essai")
     a = ap.parse_args()
     if a.test_base and not re.match(r"^http://(127\.0\.0\.1|localhost)(:\d+)?$", a.test_base.rstrip("/")):

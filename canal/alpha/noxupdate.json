@@ -2,17 +2,17 @@
  "format": 1,
  "produit": "NoxBrowser",
  "canal": "alpha",
- "version": "0.8.3",
- "displayVersion": "0.8.3 Alpha",
- "publiee": "2026-12-15T12:17:40+0100",
- "securite": false,
+ "version": "0.8.4",
+ "displayVersion": "0.8.4 Alpha",
+ "publiee": "2026-12-15T17:11:09+0100",
+ "securite": true,
  "moteur": {
   "type": "firefox",
-  "firefox": "162.0",
-  "buildID": "20261202184225",
+  "firefox": "162.0.1",
+  "buildID": "20261214154921",
   "floorp": "interface 12.21.5"
  },
- "notes": "Une seule barre latérale : la barre de NoxBrowser (panneaux web, à gauche).",
+ "notes": "Sécurité : moteur Firefox 162.0.1 (binaires officiels de Mozilla), qui corrige la faille de gravité élevée MFSA 2026-142 présente dans Firefox 162.0. Bouclier vert sur une installation neuve : la protection Google contre les faux sites (Safe Browsing), qui demande une clé personnelle, est facultative. Page de téléchargement : procédure simplifiée pour ajouter la protection Google.",
  "compat": {
   "format": 1,
   "version": 1,
@@ -41,8 +41,8 @@
   ]
  },
  "paquet": {
-  "url": "https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.3/NoxBrowser-0.8.3-setup.exe",
-  "taille": 180075520,
-  "sha256": "e337888c692042987817f16513eea9a74820f07b0c92a21f407a00fb4a8e6859"
+  "url": "https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.4/NoxBrowser-0.8.4-setup.exe",
+  "taille": 180072960,
+  "sha256": "c0604c36ae9412bbc613d99b9aed5ac61950a6e67772de11bae5d345065bafa2"
  }
 }

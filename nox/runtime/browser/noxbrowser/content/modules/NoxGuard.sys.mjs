@@ -693,9 +693,10 @@ const impactFr = (i) => ({ critical: "critique", high: "élevé", moderate: "mod
  * Ce qui demande l'attention de l'utilisateur. NB-05e : trois niveaux, ceux de l'icône NoxGuard.
  *  - « rouge » : problème critique, une action est nécessaire (listes de sécurité en échec, faille critique,
  *    correctif disponible et non installé, veille muette depuis 7 jours, mise à jour échouée) ;
- *  - « orange » : protection partielle (Google Safe Browsing absent, failles élevées connues en attente d'un
+ *  - « orange » : protection partielle (listes Google en retard ou en attente, failles élevées connues en attente d'un
  *    moteur corrigé, listes en retard, veille désactivée) ;
- *  - « info » : à savoir, sans effet sur la couleur (mise à jour ordinaire disponible, première mise à jour des listes).
+ *  - « info » : à savoir, sans effet sur la couleur (mise à jour ordinaire disponible, première mise à jour des listes,
+ *    protection Google facultative non configurée — 0.8.4).
  * Chaque alerte : id, niveau, titre (court, pour le panneau), texte (explication), action éventuelle.
  */
 export async function alerts() {
@@ -709,9 +710,10 @@ export async function alerts() {
     else if (p.etat === "en-cours") out.push({ id: "listes-" + p.fournisseur, categorie: "protection", niveau: "info", titre: `Listes ${p.fournisseur} : mise à jour en cours`, texte: `Listes de protection ${p.fournisseur} : ${p.raison}.` });
   }
   if (prot.cle === "absente" && google.length) {
-    // NB-06b : protection FACULTATIVE non configurée, distincte d'une faille du moteur. Elle laisse l'icône orange
-    // (l'avertissement contre l'hameçonnage manque réellement) mais le panneau la classe à part.
-    out.push({ id: "google-sb", categorie: "option", niveau: "orange", connue: true, titre: "Protection Google à configurer",
+    // NB-06b : protection FACULTATIVE non configurée, distincte d'une faille du moteur ; le panneau la classe à part.
+    // 0.8.4 (distribution publique) : niveau « info », le bouclier reste vert. Rien n'est cassé et chaque nouvel
+    // utilisateur la verrait sinon en orange dès l'installation ; le manque reste dit dans le panneau et sur NoxHub.
+    out.push({ id: "google-sb", categorie: "option", niveau: "info", connue: true, titre: "Protection Google à configurer (facultatif)",
       texte: "Facultatif, sans rapport avec les failles du moteur. L'avertissement de Google contre l'hameçonnage et les logiciels malveillants (Safe Browsing) demande une clé personnelle gratuite : celle du moteur Mozilla est réservée à Firefox. Restent actifs : listes de Mozilla, isolation des sites, bac à sable, HTTPS, signature des extensions.", action: "cle" });
   } else {
     for (const p of google) {
