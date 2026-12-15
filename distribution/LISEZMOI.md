@@ -4,7 +4,7 @@
 
 | Élément | Où | Rôle |
 |---|---|---|
-| Page de téléchargement | Netlify, `https://noxbrowser.netlify.app` (dossier `site/` du dépôt public) | présentation, bouton « Télécharger » |
+| Page de téléchargement | Netlify, `https://noxbrowser.netlify.app` (dossier `site/` du dépôt public, déployé par `--publier`) | présentation, bouton « Télécharger » |
 | Installateur (180 Mo) | GitHub, versions (Releases) de `kellerfranck-design/noxbrowser` | téléchargé par le bouton et par NoxUpdate |
 | Canal des mises à jour | GitHub, dossier `canal/alpha/` du dépôt public | `noxupdate.json`, `noxhub.json`, illustrations, **tous signés** |
 | Code source (MPL-2.0) | GitHub, même dépôt | obligation de la licence |
@@ -39,11 +39,9 @@ Essai complet hors ligne : `--test-base http://127.0.0.1:8765`, puis `scripts/te
 
 1. `python -I -X utf8 scripts/distribution/preparer-distribution.py --publier` : crée le dépôt public, l'envoie et
    publie la version `v0.8.2` avec son installateur (compte GitHub déjà connecté sur ce PC).
-2. **Netlify, à faire par l'utilisateur** (connexion à son compte) : *Add new site → Import an existing project →
-   GitHub → kellerfranck-design/noxbrowser*. Laisser la commande de construction vide, dossier de publication `site`
-   (lu dans `netlify.toml`). Nom du site : `noxbrowser` (*Site configuration → Change site name*). Si ce nom est pris,
-   choisir un autre nom et le reporter dans `distribution/config.json` (`site`) : seule la page en dépend, pas les
-   mises à jour.
+2. La même commande déploie la page (`site/`) sur Netlify, site `noxbrowser` (identifiant dans
+   `distribution/config.json`, `netlifySite`), avec le compte Netlify déjà connecté sur ce PC (`npx netlify-cli`).
+   Site créé et première page déployée le 15 décembre 2026.
 3. Vérifier la page, le bouton et la mise à jour d'une 0.8.1 vers la 0.8.2 sur un PC de test.
 
 ## Ensuite

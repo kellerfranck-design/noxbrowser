@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.8.3 Alpha — 15 décembre 2026 (une seule barre latérale)
+
+- **Une seule barre latérale** : la barre de NoxBrowser (panneaux web, à gauche). La barre latérale de Firefox
+  (onglets, marque-pages, chatbot, historique, mots de passe), qui faisait doublon, est masquée et son bouton retiré de
+  la barre d'outils (il peut être remis par « Personnaliser la barre d'outils »). Les marque-pages (Ctrl+B) et
+  l'historique (Ctrl+H) restent accessibles. Avec les onglets verticaux de Firefox, qui vivent dans cette barre, elle
+  reste affichée.
+
 ## 0.8.2 Alpha — 15 décembre 2026 (distribution publique)
 
 - **Mises à jour et contenu NoxHub en ligne** : NoxUpdate et NoxHub lisent désormais le canal public de NoxBrowser

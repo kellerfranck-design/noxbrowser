@@ -21,7 +21,7 @@ Garde-fous : refus si le moteur n'est pas la dernière version de Firefox (faill
 pas vers ce canal, si un fichier privé (rapports, travail, clés, mots de passe) se glisse dans le dépôt public.
 La clé privée de signature n'est jamais lue ici : noxupdate_publish.py signe avec la clé protégée de Windows.
 """
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, urllib.request
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CFG = json.load(open(os.path.join(ROOT, "distribution", "config.json"), encoding="utf-8"))
@@ -284,7 +284,20 @@ def publier():
         run(["gh", "release", "create", f"v{v}", exe, "-R", CFG["depot"], "--target", CFG["branche"],
              "--title", f"NoxBrowser {REL['displayVersion']}", "--notes",
              m["notes"] + f"\n\nEmpreinte SHA-256 de {nom} : `{m['paquet']['sha256']}`"])
-    print(f"publié : {url} — page : {CFG['site']} (Netlify se met à jour depuis le dépôt)")
+    deployer_page(dest)
+    print(f"publié : {url} — page : {CFG['site']}")
+
+
+def deployer_page(dest):
+    """Page de téléchargement : déploiement Netlify du dossier site/ (compte Netlify déjà connecté sur ce PC).
+    Lancé hors du dépôt public, pour qu'aucun dossier .netlify n'y soit créé."""
+    npx = shutil.which("npx")
+    if not npx or not CFG.get("netlifySite"):
+        print("page : Netlify non configuré sur ce PC, page non déployée")
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        run([npx, "-y", "netlify-cli", "deploy", "--prod", "--dir", os.path.join(dest, "site"),
+             "--site", CFG["netlifySite"], "--message", f"NoxBrowser {REL['displayVersion']}"], cwd=tmp)
 
 
 def main():
