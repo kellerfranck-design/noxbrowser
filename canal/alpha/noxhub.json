@@ -1,7 +1,7 @@
 {
   "format": 1,
   "produit": "NoxHub",
-  "publie": "2026-12-19T09:46:01+01:00",
+  "publie": "2026-12-19T13:02:21+01:00",
   "une": [
     {
       "surtitre": "NoxLabel",
@@ -442,8 +442,8 @@
       "categorie": "Site Internet",
       "disponibilite": "Disponible",
       "texte": "Guilde francophone Dune: Awakening, fidèle à la Maison Atréides : exploration, construction et aventure sans pression.",
-      "lien": "https://ordo-sanctus.netlify.app/",
-      "source": "https://ordo-sanctus.netlify.app/"
+      "lien": "https://nox-web.netlify.app/ordo-sanctus/",
+      "source": "https://nox-web.netlify.app/ordo-sanctus/"
     },
     {
       "nom": "Site officiel Noxius",
