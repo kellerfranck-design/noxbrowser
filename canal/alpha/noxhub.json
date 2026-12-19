@@ -1,7 +1,7 @@
 {
   "format": 1,
   "produit": "NoxHub",
-  "publie": "2026-12-19T13:02:21+01:00",
+  "publie": "2026-12-19T13:58:49+01:00",
   "une": [
     {
       "surtitre": "NoxLabel",
@@ -426,16 +426,16 @@
       "categorie": "Site Internet",
       "disponibilite": "Disponible",
       "texte": "Nox Observatory : les archives de l'inexpliqué, dossier après dossier, chaque source précisée.",
-      "lien": "https://nox-observatory.netlify.app/",
-      "source": "https://nox-observatory.netlify.app/"
+      "lien": "https://nox-web.netlify.app/nox-observatory/",
+      "source": "https://nox-web.netlify.app/nox-observatory/"
     },
     {
       "nom": "Les Chroniques de Vaelys Soufrelune",
       "categorie": "Site Internet",
       "disponibilite": "Disponible",
       "texte": "Roman illustré et narré, création de fan non officielle dans l'univers de World of Warcraft.",
-      "lien": "https://chroniques-de-vaelys.netlify.app/",
-      "source": "https://chroniques-de-vaelys.netlify.app/"
+      "lien": "https://nox-web.netlify.app/chroniques-de-vaelys/",
+      "source": "https://nox-web.netlify.app/chroniques-de-vaelys/"
     },
     {
       "nom": "Ordo Sanctus",
