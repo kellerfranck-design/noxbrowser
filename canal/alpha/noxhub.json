@@ -1,7 +1,7 @@
 {
   "format": 1,
   "produit": "NoxHub",
-  "publie": "2026-12-18T18:12:54+01:00",
+  "publie": "2026-12-19T08:14:56+01:00",
   "une": [
     {
       "surtitre": "NoxLabel",
@@ -391,8 +391,8 @@
       "disponibilite": "Disponible",
       "etat": "En développement",
       "texte": "Transforme une tablette Android en panneau de contrôle tactile pour Windows. Gratuit, léger, sans publicité ni abonnement.",
-      "lien": "https://nox-panel.netlify.app/",
-      "source": "https://nox-panel.netlify.app/",
+      "lien": "https://nox-lab.netlify.app/noxpanel/",
+      "source": "https://nox-lab.netlify.app/noxpanel/",
       "avant": true
     },
     {
@@ -400,8 +400,8 @@
       "categorie": "Logiciel",
       "disponibilite": "Disponible",
       "texte": "Lecteur IPTV et médiathèque pour Windows : Xtream Codes et M3U, TV en direct, guide des programmes, bibliothèque locale, Chromecast. Version 1.0.15.",
-      "lien": "https://iptv-cinema-hub.netlify.app/",
-      "source": "https://iptv-cinema-hub.netlify.app/download.html",
+      "lien": "https://nox-lab.netlify.app/iptv/",
+      "source": "https://nox-lab.netlify.app/iptv/download.html",
       "avant": true
     },
     {
