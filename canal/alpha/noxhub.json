@@ -1,7 +1,7 @@
 {
   "format": 1,
   "produit": "NoxHub",
-  "publie": "2026-12-19T08:14:56+01:00",
+  "publie": "2026-12-19T09:46:01+01:00",
   "une": [
     {
       "surtitre": "NoxLabel",
@@ -391,8 +391,8 @@
       "disponibilite": "Disponible",
       "etat": "En développement",
       "texte": "Transforme une tablette Android en panneau de contrôle tactile pour Windows. Gratuit, léger, sans publicité ni abonnement.",
-      "lien": "https://nox-lab.netlify.app/noxpanel/",
-      "source": "https://nox-lab.netlify.app/noxpanel/",
+      "lien": "https://nox-lab.netlify.app/noxpanel/fr/",
+      "source": "https://nox-lab.netlify.app/noxpanel/fr/",
       "avant": true
     },
     {
@@ -414,8 +414,11 @@
     {
       "nom": "NoxBrowser",
       "categorie": "Logiciel",
+      "disponibilite": "Disponible",
       "etat": "En développement",
       "texte": "Le navigateur NoxLab : sécurité, cloud gaming, double barre latérale. Version Alpha.",
+      "lien": "https://nox-lab.netlify.app/noxbrowser/",
+      "source": "https://nox-lab.netlify.app/noxbrowser/",
       "avant": true
     },
     {
