@@ -2,17 +2,17 @@
  "format": 1,
  "produit": "NoxBrowser",
  "canal": "alpha",
- "version": "0.8.5",
- "displayVersion": "0.8.5 Alpha",
- "publiee": "2026-12-15T17:29:36+0100",
- "securite": true,
+ "version": "0.8.6",
+ "displayVersion": "0.8.6 Alpha",
+ "publiee": "2026-12-20T10:25:11+0100",
+ "securite": false,
  "moteur": {
   "type": "firefox",
   "firefox": "162.0.1",
   "buildID": "20261214154921",
   "floorp": "interface 12.21.5"
  },
- "notes": "Taille de la barre de favoris : « Personnaliser NoxHub » → « Barre de favoris » : Normale, Grande ou Très grande.",
+ "notes": "Installation : « Faire de NoxBrowser mon navigateur par défaut », case cochée par défaut.",
  "compat": {
   "format": 1,
   "version": 1,
@@ -41,8 +41,8 @@
   ]
  },
  "paquet": {
-  "url": "https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.5/NoxBrowser-0.8.5-setup.exe",
-  "taille": 180073472,
-  "sha256": "c588e82fe0269f9dcb83bd1c7b5485fed463b7133fe29a82b2dc87f0042afb78"
+  "url": "https://github.com/kellerfranck-design/noxbrowser/releases/download/v0.8.6/NoxBrowser-0.8.6-setup.exe",
+  "taille": 180074496,
+  "sha256": "f4f2805b71030b8db6044f28682f19cb0c588848bdbb75b0cc9a64b4f3c30523"
  }
 }

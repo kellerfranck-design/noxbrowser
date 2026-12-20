@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.8.6 Alpha — 20 décembre 2026 (navigateur par défaut à l'installation)
+
+- **Installation : « Faire de NoxBrowser mon navigateur par défaut »**, case cochée par défaut. À la fin, Windows
+  ouvre la page « Applications par défaut » de NoxBrowser : un clic sur « Définir par défaut » confirme. Le choix
+  reste celui de l'utilisateur : NoxBrowser n'écrit jamais dans les réglages protégés de Windows.
+
 ## 0.8.5 Alpha — 15 décembre 2026 (barre de favoris agrandissable)
 
 - **Taille de la barre de favoris** : « Personnaliser NoxHub » → « Barre de favoris » : Normale, Grande ou Très

@@ -142,7 +142,7 @@ static class Setup
 
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
 
-    sealed class Choix { public string Dir; public bool Desktop; }
+    sealed class Choix { public string Dir; public bool Desktop; public bool Default; }
 
     static bool IsNoxInstall(string d)
     {
@@ -218,7 +218,7 @@ static class Setup
         try { using (var g = f.CreateGraphics()) k = g.DpiX / 96f; } catch { }
         Func<int, int, System.Drawing.Point> P = (x, y) => new System.Drawing.Point((int)Math.Round(x * k), (int)Math.Round(y * k));
         Func<int, int, System.Drawing.Size> Z = (w, h) => new System.Drawing.Size((int)Math.Round(w * k), (int)Math.Round(h * k));
-        f.ClientSize = Z(580, 404);
+        f.ClientSize = Z(580, 430);
         try { f.Icon = System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
         var tete = new Panel { Location = P(0, 0), Size = Z(580, 76), BackColor = System.Drawing.Color.FromArgb(14, 14, 13) };
@@ -231,23 +231,25 @@ static class Setup
         tete.Controls.AddRange(new Control[] { logo, titre, sous });
 
         var intro = new Label { Location = P(22, 92), Size = Z(536, 40),
-            Text = "NoxBrowser s'installe pour votre compte Windows, sans droits administrateur. Il ne devient pas votre navigateur par défaut et ne modifie aucun autre navigateur." };
+            Text = "NoxBrowser s'installe pour votre compte Windows, sans droits administrateur. Il ne modifie aucun autre navigateur." };
         var lDir = new Label { Text = "Dossier d'installation", AutoSize = true, Location = P(22, 146),
             Font = new System.Drawing.Font("Segoe UI", 9.75f, System.Drawing.FontStyle.Bold) };
         var txt = new TextBox { Text = dir, Location = P(22, 170), Size = Z(426, 26) };
         var parcourir = new Button { Text = "Parcourir…", Location = P(456, 168), Size = Z(102, 30) };
         var etat = new Label { Location = P(22, 204), Size = Z(536, 38), ForeColor = gris };
-        var bureau = new CheckBox { Text = "Créer un raccourci sur le Bureau", Checked = true, AutoSize = true, Location = P(24, 248) };
-        var profil = new Label { Location = P(22, 280), Size = Z(536, 56), ForeColor = gris,
+        var bureau = new CheckBox { Text = "Créer un raccourci sur le Bureau", Checked = true, AutoSize = true, Location = P(24, 246) };
+        // 0.8.6 : navigateur par défaut proposé à l'installation, par la page officielle des Paramètres Windows
+        var defaut = new CheckBox { Text = "Faire de NoxBrowser mon navigateur par défaut (à confirmer dans Windows)", Checked = true, AutoSize = true, Location = P(24, 272) };
+        var profil = new Label { Location = P(22, 306), Size = Z(536, 56), ForeColor = gris,
             Text = "Vos favoris, mots de passe et sessions restent dans votre profil, séparé du programme :\n" + ProfileRoot() +
                 "\nVous pourrez importer les données d'un autre navigateur depuis NoxHub." };
-        var trait = new Label { Location = P(0, 346), Size = Z(580, 1), BackColor = System.Drawing.Color.FromArgb(222, 218, 210) };
-        var installer = new Button { Text = "Installer", Location = P(352, 358), Size = Z(100, 32),
+        var trait = new Label { Location = P(0, 372), Size = Z(580, 1), BackColor = System.Drawing.Color.FromArgb(222, 218, 210) };
+        var installer = new Button { Text = "Installer", Location = P(352, 384), Size = Z(100, 32),
             FlatStyle = FlatStyle.Flat, BackColor = System.Drawing.Color.FromArgb(224, 57, 43), ForeColor = System.Drawing.Color.White,
             Font = new System.Drawing.Font("Segoe UI", 9.75f, System.Drawing.FontStyle.Bold) };
         installer.FlatAppearance.BorderSize = 0;
-        var annuler = new Button { Text = "Annuler", Location = P(460, 358), Size = Z(98, 32), DialogResult = DialogResult.Cancel };
-        f.Controls.AddRange(new Control[] { tete, intro, lDir, txt, parcourir, etat, bureau, profil, trait, installer, annuler });
+        var annuler = new Button { Text = "Annuler", Location = P(460, 384), Size = Z(98, 32), DialogResult = DialogResult.Cancel };
+        f.Controls.AddRange(new Control[] { tete, intro, lDir, txt, parcourir, etat, bureau, defaut, profil, trait, installer, annuler });
         f.AcceptButton = installer;
         f.CancelButton = annuler;
 
@@ -287,7 +289,7 @@ static class Setup
                 MessageBox.Show(f, "NoxBrowser est déjà installé dans :\n" + reg + "\n\nUne seconde copie sera installée dans :\n" + full +
                     "\n\nLe menu Démarrer et « Applications installées » désigneront la nouvelle. Pour déplacer NoxBrowser, désinstallez plutôt l'ancienne copie d'abord (votre profil est conservé).\n\nInstaller quand même une seconde copie ?",
                     "NoxBrowser " + Display, MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
-            res = new Choix { Dir = full, Desktop = bureau.Checked };
+            res = new Choix { Dir = full, Desktop = bureau.Checked, Default = defaut.Checked };
             f.DialogResult = DialogResult.OK;
         };
         f.ResumeLayout(false);
@@ -365,6 +367,7 @@ static class Setup
     static int Install(string dir, string[] args)
     {
         bool desktop = Flag(args, "desktop");
+        bool askDefault = false;
         bool update = Flag(args, "maj"), portable = Flag(args, "portable");
         bool integration = !portable && !Flag(args, "sans-integration");
         if (portable && !File.Exists(Path.Combine(dir, "portable.ini"))) return UpdateFail(dir, update, "dossier portable attendu (portable.ini absent) : " + dir);
@@ -387,7 +390,8 @@ static class Setup
             if (choix == null) { Say("installation annulée par l'utilisateur"); return 2; }
             dir = choix.Dir;
             desktop = choix.Desktop;
-            Say("dossier choisi : " + dir + (desktop ? " ; raccourci Bureau" : ""));
+            askDefault = choix.Default;
+            Say("dossier choisi : " + dir + (desktop ? " ; raccourci Bureau" : "") + (askDefault ? " ; navigateur par défaut demandé" : ""));
         }
         if (!EnsureClosed(dir)) return UpdateFail(dir, update, "NoxBrowser est ouvert : installation annulée.", update ? args : null);
         Directory.CreateDirectory(dir);
@@ -488,8 +492,18 @@ static class Setup
         RegisterCapabilities(exe, dir);
         Say("installation terminée");
         if (Flag(args, "relancer")) return Relaunch(dir, args);
-        Info("NoxBrowser " + Display + " est installé.\n\nLancez-le depuis le menu Démarrer" + (desktop ? " ou le Bureau" : "") + ".");
+        Info("NoxBrowser " + Display + " est installé.\n\nLancez-le depuis le menu Démarrer" + (desktop ? " ou le Bureau" : "") + "." +
+            (askDefault ? "\n\nWindows va ouvrir la page « Applications par défaut » de NoxBrowser : cliquez sur « Définir par défaut » pour confirmer." : ""));
+        if (askDefault) OpenDefaultApps();
         return 0;
+    }
+
+    // 0.8.6 : page de NoxBrowser dans Paramètres Windows → Applications par défaut. Le choix reste celui de l'utilisateur :
+    // rien n'est écrit dans les clés UserChoice (protégées par Windows). Ouverture par ShellExecute, comme NoxDefault.
+    static void OpenDefaultApps()
+    {
+        try { Process.Start(new ProcessStartInfo("ms-settings:defaultapps?registeredAppUser=NoxBrowser") { UseShellExecute = true }); Say("page Applications par défaut ouverte"); }
+        catch (Exception e) { Say("page Applications par défaut non ouverte : " + e.Message); }
     }
 
     // ---------------- NoxUpdate : relance, confirmation, retour arrière ----------------
