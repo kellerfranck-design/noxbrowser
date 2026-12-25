@@ -1,7 +1,7 @@
 {
   "format": 1,
   "produit": "NoxHub",
-  "publie": "2026-12-22T09:05:35+01:00",
+  "publie": "2026-12-25T09:18:10+01:00",
   "une": [
     {
       "surtitre": "NoxLabel",
@@ -498,6 +498,15 @@
         "source": "https://www.gamespress.com/en-US/METRO-2039-LAUNCHES-FEBRUARY-4th-2027"
       },
       {
+        "titre": "WoW: Forever – mode Extrême",
+        "type": "MMORPG",
+        "texte": "Nouvel ensemble de règles de World of Warcraft: Forever : la mort du personnage y est définitive.",
+        "date": "5 février 2027",
+        "etat": "Bientôt disponible",
+        "expire": "2027-02-05",
+        "source": "https://news.blizzard.com/fr-fr/article/24319210/lensemble-de-regles-extreme-de-world-of-warcraft-forever-sort-le-5-fevrier"
+      },
+      {
         "titre": "Fable",
         "type": "RPG",
         "texte": "Le retour d'Albion par Playground Games. PC (Steam, Xbox PC), Xbox Series, Game Pass.",
@@ -529,12 +538,12 @@
       },
       {
         "surtitre": "MMORPG",
-        "titre": "World of Warcraft: Forever ouvre ses premiers raids",
-        "sousTitre": "Lancé le 5 novembre 2026, le WoW permanent de Blizzard ouvre Onyxia's Lair, Hyjal Summit et Barrow Deeps depuis le 9 décembre.",
-        "lien": "https://news.blizzard.com/fr-fr/article/24315280",
-        "libelle": "Guide de démarrage officiel",
-        "image": "https://bnetcmsus-a.akamaihd.net/cms/blog_header/zo/ZOY5AGE9BF3C1793064955466.png",
-        "source": "https://warcraft.wiki.gg/wiki/WoW_Forever"
+        "titre": "World of Warcraft: Forever : le mode Extrême arrive le 5 février",
+        "sousTitre": "Blizzard annonce des règles où la mort est définitive. En attendant, trois raids sont ouverts : le repaire d'Onyxia, le sommet d'Hyjal et les profondeurs des Saisons.",
+        "lien": "https://news.blizzard.com/fr-fr/article/24319210/lensemble-de-regles-extreme-de-world-of-warcraft-forever-sort-le-5-fevrier",
+        "libelle": "Lire l'annonce officielle",
+        "image": "https://bnetcmsus-a.akamaihd.net/cms/blog_header/gr/GR5K067ETVO31796774875077.png",
+        "source": "https://news.blizzard.com/fr-fr/article/24319210/lensemble-de-regles-extreme-de-world-of-warcraft-forever-sort-le-5-fevrier"
       }
     ],
     "categories": {
@@ -552,6 +561,22 @@
       }
     },
     "hier": [
+      {
+        "titre": "Thief: The Dark Project Remastered sur Steam",
+        "texte": "Le classique de l'infiltration de Looking Glass Studios, remasterisé par Nightdive Studios.",
+        "lien": "https://store.steampowered.com/app/4200960/",
+        "source": "https://store.steampowered.com/app/4200960/",
+        "avant": {
+          "titre": "Thief Gold (1999)",
+          "texte": "Looking Glass Studios",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/211600/header.jpg"
+        },
+        "apres": {
+          "titre": "Thief Remastered (2026)",
+          "texte": "Remaster de Nightdive Studios, sorti le 3 décembre 2026",
+          "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4200960/20321014a4a5a0b71c8c70648eb37eef249466b1/header.jpg?t=1797452893"
+        }
+      },
       {
         "titre": "BioShock sur Steam",
         "texte": "L'original de 2007 est toujours disponible ; la version réimaginée par 2K est prévue pour 2028.",
@@ -649,6 +674,14 @@
     ],
     "nostalgie": [
       {
+        "titre": "Thief: The Dark Project Remastered",
+        "type": "Remaster · 3 décembre 2026",
+        "texte": "Garrett, maître voleur, revient dans une version remasterisée par Nightdive Studios.",
+        "lien": "https://store.steampowered.com/app/4200960/",
+        "source": "https://store.steampowered.com/app/4200960/",
+        "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4200960/20321014a4a5a0b71c8c70648eb37eef249466b1/header.jpg?t=1797452893"
+      },
+      {
         "titre": "Half-Life",
         "type": "Valve · 1998",
         "texte": "Le jeu original, toujours vendu sur Steam.",
@@ -672,10 +705,10 @@
     ],
     "alternatif": [
       {
-        "titre": "Ship of Harkinian 9.3.2",
-        "type": "Portage PC · 7 décembre 2026",
+        "titre": "Ship of Harkinian 9.3.3",
+        "type": "Portage PC · 19 décembre 2026",
         "texte": "Portage PC d'Ocarina of Time issu de la décompilation du jeu. Nécessite votre propre copie du jeu original (non fournie).",
-        "lien": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.2",
+        "lien": "https://github.com/HarbourMasters/Shipwright/releases/tag/9.3.3",
         "source": "https://github.com/HarbourMasters/Shipwright"
       },
       {
@@ -686,11 +719,11 @@
         "source": "https://github.com/Zelda64Recomp/Zelda64Recomp/releases/tag/v1.2.2"
       },
       {
-        "titre": "OpenMW 0.51",
-        "type": "Moteur libre · juin 2026",
-        "texte": "Moteur libre qui fait tourner Morrowind sur les systèmes actuels, avec de nombreuses améliorations. Nécessite le jeu original.",
-        "lien": "https://openmw.org/",
-        "source": "https://github.com/OpenMW/openmw/releases/tag/openmw-0.51.0"
+        "titre": "OpenMW 0.52",
+        "type": "Moteur libre · 24 décembre 2026",
+        "texte": "Moteur libre qui fait tourner Morrowind sur les systèmes actuels. La 0.52 ouvre de nouvelles possibilités aux mods : météo, compétences, écoles de magie. Nécessite le jeu original.",
+        "lien": "https://openmw.org/2026/openmw-0-52-0-released/",
+        "source": "https://github.com/OpenMW/openmw/releases/tag/openmw-0.52.0"
       },
       {
         "titre": "RPCS3",
